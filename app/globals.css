@@ -3,6 +3,29 @@
 
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Bridge EDU brand navy (#0B1C46). Overrides the default indigo and violet
+     scales so every purple hue across the app renders in the brand navy. */
+  --color-indigo-50: #f0f3fa;
+  --color-indigo-100: #dde4f3;
+  --color-indigo-200: #c0cde8;
+  --color-indigo-300: #8ca2cc;
+  --color-indigo-400: #4f6aa3;
+  --color-indigo-500: #274272;
+  --color-indigo-600: #0b1c46;
+  --color-indigo-700: #081537;
+  --color-indigo-800: #060f29;
+  --color-indigo-900: #040a1c;
+  --color-violet-50: #f0f3fa;
+  --color-violet-100: #dde4f3;
+  --color-violet-200: #c0cde8;
+  --color-violet-300: #8ca2cc;
+  --color-violet-400: #4f6aa3;
+  --color-violet-500: #274272;
+  --color-violet-600: #0b1c46;
+  --color-violet-700: #081537;
+  --color-violet-800: #060f29;
+  --color-violet-900: #040a1c;
 }
 
 body {

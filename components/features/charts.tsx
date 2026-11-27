@@ -42,10 +42,10 @@ export function DeltaChart({
           </text>
         </g>
       ))}
-      <path d={path} fill="none" stroke="#6366f1" strokeWidth={3} strokeLinecap="round" />
+      <path d={path} fill="none" stroke="#0B1C46" strokeWidth={3} strokeLinecap="round" />
       {coords.map((c) => (
         <g key={c.label}>
-          <circle cx={c.x} cy={c.y} r={5} fill="#6366f1" />
+          <circle cx={c.x} cy={c.y} r={5} fill="#0B1C46" />
           <text x={c.x} y={c.y - 10} fontSize="10" textAnchor="middle" fill="#334155" fontWeight="700">
             {c.value}%
           </text>
