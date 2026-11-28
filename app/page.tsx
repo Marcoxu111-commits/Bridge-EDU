@@ -2,183 +2,139 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  CalendarCheck,
-  GraduationCap,
+  CheckCircle2,
   Heart,
-  LineChart,
-  MonitorPlay,
   ShieldCheck,
-  Sparkles,
   Users,
 } from "lucide-react";
-import { LinkButton } from "@/components/ui/core";
+import { LinkButton, Card, CardBody } from "@/components/ui/core";
+import { SiteHeader } from "@/components/landing/site-header";
+import { AudienceHero } from "@/components/landing/audience-hero";
+import {
+  LearningIllustration,
+  ResultsIllustration,
+} from "@/components/landing/illustrations";
 
-const FEATURES = [
-  {
-    icon: GraduationCap,
-    title: "Simple registration",
-    text: "Students sign up in minutes with their grade, school, subjects and languages. Guardian consent is part of the process.",
-  },
-  {
-    icon: Sparkles,
-    title: "Universal diagnostics",
-    text: "A short math and English assessment identifies each student's knowledge gaps, so tutoring time focuses on exactly what is needed.",
-  },
-  {
-    icon: CalendarCheck,
-    title: "Scheduling that fits real life",
-    text: "Choose a tutor, view their availability, and book recurring weekly sessions.",
-  },
-  {
-    icon: MonitorPlay,
-    title: "Supervised virtual classroom",
-    text: "Video and chat in one place, with an adult supervisor on group classes and a report option on every session.",
-  },
-  {
-    icon: BookOpen,
-    title: "Resources matched to your class",
-    text: "Lesson packs, homework, recordings, pronunciation guides and class notes, organized by class like 'Ethiopia Curriculum — Level 4 English'.",
-  },
-  {
-    icon: LineChart,
-    title: "Growth you can measure",
-    text: "Diagnostics before and after tutoring show each student's progress. Tutors build a record of their volunteer hours and impact.",
-  },
+export const metadata = {
+  title: "Bridge EDU — free peer tutoring, reaching students globally",
+};
+
+const HOW_POINTS = [
+  "Diagnostics before tutoring show exactly where each student stands",
+  "Tutors teach with editable AI lesson plans, reviewed by a person",
+  "Sessions are supervised, and every report is read by a human",
+];
+
+const RESULTS_POINTS = [
+  "A diagnostic before and after each tutoring cycle measures growth",
+  "Volunteer hours and session attendance are tracked automatically",
+  "Students and tutors can see progress after every session",
 ];
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#F7F2E7]">
-      <header className="sticky top-0 z-40 border-b border-[#e5dfcd] bg-[#F7F2E7]/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 font-extrabold text-white">
-              B
-            </span>
-            <span className="text-lg font-extrabold tracking-tight">
-              Bridge EDU
-            </span>
-          </Link>
-          <nav className="flex items-center gap-1.5 text-sm font-semibold text-slate-600">
-            <a
-              href="#features"
-              className="hidden rounded-lg px-3 py-2 hover:bg-[#eee8d9] sm:block"
-            >
-              Features
-            </a>
-            <Link
-              href="/safety"
-              className="hidden rounded-lg px-3 py-2 hover:bg-[#eee8d9] sm:block"
-            >
-              Safety
-            </Link>
-            <Link
-              href="/login"
-              className="rounded-lg px-3 py-2 hover:bg-[#eee8d9]"
-            >
-              Sign in
-            </Link>
-            <LinkButton href="/register/student" size="sm">
-              Get started
-            </LinkButton>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
+      {/* hero with audience tabs + product panels */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#efe9d9] via-[#F7F2E7] to-[#F7F2E7]" />
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
-          viewBox="0 0 1440 780"
+          viewBox="0 0 1440 820"
           preserveAspectRatio="xMidYMid slice"
         >
-          {/* topographic contour cluster — upper right */}
           <g className="topo-pulse" fill="none" stroke="#0B1C46" strokeLinecap="round">
-            <ellipse cx="1180" cy="80" rx="580" ry="340" strokeWidth="1.1" strokeOpacity="0.08" transform="rotate(-9 1180 80)" />
-            <ellipse cx="1190" cy="88" rx="505" ry="285" strokeWidth="1.1" strokeOpacity="0.10" transform="rotate(-7 1190 88)" />
-            <ellipse cx="1200" cy="96" rx="430" ry="232" strokeWidth="1.1" strokeOpacity="0.12" transform="rotate(-5 1200 96)" />
-            <ellipse cx="1210" cy="104" rx="356" ry="184" strokeWidth="1.1" strokeOpacity="0.13" transform="rotate(-3 1210 104)" />
-            <ellipse cx="1220" cy="112" rx="284" ry="140" strokeWidth="1.1" strokeOpacity="0.15" transform="rotate(-1 1220 112)" />
-            <ellipse cx="1230" cy="120" rx="214" ry="102" strokeWidth="1.1" strokeOpacity="0.17" transform="rotate(1 1230 120)" />
-            <ellipse cx="1240" cy="128" rx="148" ry="68" strokeWidth="1.1" strokeOpacity="0.19" transform="rotate(3 1240 128)" />
-            <ellipse cx="1248" cy="136" rx="88" ry="40" strokeWidth="1.1" strokeOpacity="0.21" transform="rotate(5 1248 136)" />
+            <ellipse cx="1180" cy="60" rx="600" ry="330" strokeWidth="1.1" strokeOpacity="0.08" transform="rotate(-9 1180 60)" />
+            <ellipse cx="1190" cy="68" rx="520" ry="278" strokeWidth="1.1" strokeOpacity="0.10" transform="rotate(-7 1190 68)" />
+            <ellipse cx="1200" cy="76" rx="440" ry="228" strokeWidth="1.1" strokeOpacity="0.12" transform="rotate(-5 1200 76)" />
+            <ellipse cx="1210" cy="84" rx="362" ry="180" strokeWidth="1.1" strokeOpacity="0.14" transform="rotate(-3 1210 84)" />
+            <ellipse cx="1220" cy="92" rx="286" ry="136" strokeWidth="1.1" strokeOpacity="0.16" transform="rotate(-1 1220 92)" />
+            <ellipse cx="1230" cy="100" rx="212" ry="98" strokeWidth="1.1" strokeOpacity="0.18" transform="rotate(1 1230 100)" />
           </g>
-          {/* topographic contour cluster — lower left */}
           <g className="topo-pulse-alt" fill="none" stroke="#0B1C46" strokeLinecap="round">
-            <ellipse cx="130" cy="700" rx="520" ry="280" strokeWidth="1.1" strokeOpacity="0.08" transform="rotate(7 130 700)" />
-            <ellipse cx="140" cy="692" rx="446" ry="232" strokeWidth="1.1" strokeOpacity="0.10" transform="rotate(5 140 692)" />
-            <ellipse cx="150" cy="684" rx="372" ry="188" strokeWidth="1.1" strokeOpacity="0.12" transform="rotate(3 150 684)" />
-            <ellipse cx="160" cy="676" rx="300" ry="148" strokeWidth="1.1" strokeOpacity="0.14" transform="rotate(1 160 676)" />
-            <ellipse cx="170" cy="668" rx="230" ry="112" strokeWidth="1.1" strokeOpacity="0.16" transform="rotate(-1 170 668)" />
-            <ellipse cx="180" cy="660" rx="162" ry="78" strokeWidth="1.1" strokeOpacity="0.18" transform="rotate(-3 180 660)" />
-            <ellipse cx="188" cy="652" rx="98" ry="46" strokeWidth="1.1" strokeOpacity="0.20" transform="rotate(-5 188 652)" />
+            <ellipse cx="120" cy="760" rx="540" ry="260" strokeWidth="1.1" strokeOpacity="0.08" transform="rotate(7 120 760)" />
+            <ellipse cx="130" cy="752" rx="452" ry="214" strokeWidth="1.1" strokeOpacity="0.10" transform="rotate(5 130 752)" />
+            <ellipse cx="140" cy="744" rx="372" ry="172" strokeWidth="1.1" strokeOpacity="0.12" transform="rotate(3 140 744)" />
+            <ellipse cx="150" cy="736" rx="296" ry="134" strokeWidth="1.1" strokeOpacity="0.14" transform="rotate(1 150 736)" />
+            <ellipse cx="160" cy="728" rx="222" ry="100" strokeWidth="1.1" strokeOpacity="0.16" transform="rotate(-1 160 728)" />
           </g>
         </svg>
-        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:pt-24">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-bold text-indigo-700 shadow-sm">
-            <Sparkles className="h-3.5 w-3.5" /> The Bridge EDU pilot program
-          </span>
-          <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-6xl">
-            Free peer tutoring —{" "}
-            <span className="text-[#0B1C46]">reaching students globally</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-            Bridge EDU connects students with trained volunteer tutors at no
-            cost to families. Sessions are structured and supervised, and
-            progress is measured from the first session onward.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <LinkButton href="/register/student" size="lg">
-              I need a tutor <ArrowRight className="h-4 w-4" />
-            </LinkButton>
-            <LinkButton href="/register/tutor" variant="outline" size="lg">
-              I want to volunteer
-            </LinkButton>
-          </div>
-          <div className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
-            {[
-              { k: "26%", v: "of YRDSB students live in households under $50,000" },
-              { k: "$0", v: "cost for students — tutors are trained volunteers" },
-              { k: "Growth", v: "each student's progress is measured from their first session" },
-            ].map((s) => (
-              <div
-                key={s.k}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-              >
-                <p className="text-3xl font-extrabold text-indigo-600">{s.k}</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">{s.v}</p>
-              </div>
-            ))}
-          </div>
+        <div className="relative">
+          <AudienceHero />
         </div>
       </section>
 
-      <section id="features" className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-center text-3xl font-extrabold tracking-tight">
-          Everything students and tutors need, in one place
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">
-          From registration to progress reports — clear, simple, and safe
-          to use.
-        </p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f) => (
-            <div
-              key={f.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
-            >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                <f.icon className="h-5 w-5" />
-              </span>
-              <h3 className="mt-4 font-bold text-slate-900">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.text}</p>
+      {/* how it works */}
+      <section className="bg-[#FCFAF5] py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <div>
+              <p className="text-sm font-bold text-slate-500">How Bridge EDU works</p>
+              <h2 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-slate-900">
+                Real progress starts with <em className="text-[#0B1C46]">the right support.</em>
+              </h2>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
+                Students learn when someone patient meets them at their level.
+                Bridge EDU pairs each student with a trained volunteer tutor for
+                the exact topic they bring, and gives the tutor professional
+                tools to teach well.
+              </p>
+              <ul className="mt-7 space-y-4">
+                {HOW_POINTS.map((p) => (
+                  <li key={p} className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                    <span className="text-sm font-medium leading-relaxed text-slate-700">
+                      {p}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
+            <LearningIllustration />
+          </div>
         </div>
       </section>
 
-      <section className="bg-[#EFE9DA] py-16">
+      {/* learner results */}
+      <section className="bg-[#EFE9DA] py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <ResultsIllustration />
+            <div>
+              <p className="text-sm font-bold text-slate-500">Learner results</p>
+              <h2 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-slate-900">
+                Every session adds up.
+              </h2>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
+                Each diagnostic builds on the last, so students close one gap at
+                a time and families can see the difference tutoring makes.
+              </p>
+              <ul className="mt-7 space-y-4">
+                {RESULTS_POINTS.map((p) => (
+                  <li key={p} className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                    <span className="text-sm font-medium leading-relaxed text-slate-700">
+                      {p}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <LinkButton href="/register/student" size="lg">
+                  Register free <ArrowRight className="h-4 w-4" />
+                </LinkButton>
+                <LinkButton href="/register/tutor" variant="outline" size="lg">
+                  Volunteer as a tutor
+                </LinkButton>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* safety */}
+      <section className="py-20">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
@@ -228,20 +184,20 @@ export default function LandingPage() {
                 </LinkButton>
               </div>
             </div>
-            <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-              <p className="text-sm font-bold uppercase tracking-wide text-slate-400">
-                Our mission
-              </p>
-              <p className="mt-3 text-xl font-semibold leading-relaxed text-slate-800">
-                &ldquo;Bridge EDU is a program that builds skills and provides
-                safe, structured academic support for students with fewer
-                opportunities — pairing real human tutoring with thoughtful AI
-                assistance.&rdquo;
-              </p>
-              <p className="mt-4 text-sm text-slate-500">
-                — the Bridge EDU team
-              </p>
-            </div>
+            <Card className="rounded-3xl p-8 shadow-sm">
+              <CardBody>
+                <p className="text-sm font-bold uppercase tracking-wide text-slate-400">
+                  Our mission
+                </p>
+                <p className="mt-3 text-xl font-semibold leading-relaxed text-slate-800">
+                  &ldquo;Bridge EDU is a program that builds skills and provides
+                  safe, structured academic support for students with fewer
+                  opportunities — pairing real human tutoring with thoughtful AI
+                  assistance.&rdquo;
+                </p>
+                <p className="mt-4 text-sm text-slate-500">— the Bridge EDU team</p>
+              </CardBody>
+            </Card>
           </div>
         </div>
       </section>
