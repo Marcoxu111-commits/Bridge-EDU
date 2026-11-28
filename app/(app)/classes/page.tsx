@@ -15,6 +15,7 @@ import {
   PageHeader,
   Spinner,
 } from "@/components/ui/core";
+import { cn, subjectTone } from "@/lib/utils";
 
 export default function ClassesPage() {
   const { me } = useSession();
@@ -69,8 +70,9 @@ function ClassCard({
   klass: Class;
   tutorName: string;
 }) {
+  const tone = subjectTone(klass.subject);
   return (
-    <Card className="flex flex-col">
+    <Card className={cn("flex flex-col", tone.bg, tone.border)}>
       <CardBody className="flex flex-1 flex-col">
         <div className="flex items-start justify-between gap-2">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">

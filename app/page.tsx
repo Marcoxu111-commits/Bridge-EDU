@@ -100,7 +100,7 @@ export default function LandingPage() {
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
             Bridge EDU connects students in low-income and under-resourced
             communities with trained volunteer peer tutors. AI helps tutors
-            prepare — people always make the decisions.
+            prepare.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <LinkButton href="/register/student" size="lg">
@@ -114,7 +114,7 @@ export default function LandingPage() {
             {[
               { k: "26%", v: "of YRDSB students live in households under $50,000" },
               { k: "$0", v: "cost for students — tutors are trained volunteers" },
-              { k: "45 min", v: "focused sessions on exactly the topic you bring" },
+              { k: "Growth", v: "measure how far you come, from your first diagnostic onward" },
             ].map((s) => (
               <div
                 key={s.k}

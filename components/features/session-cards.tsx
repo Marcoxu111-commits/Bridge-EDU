@@ -6,7 +6,7 @@ import { formatDateTime } from "@/lib/time";
 import type { Session } from "@/lib/types";
 import { useDirectory } from "@/lib/hooks/use-directory";
 import { Avatar, Badge, Button, Card, CardBody, EmptyState } from "@/components/ui/core";
-import { cn } from "@/lib/utils";
+import { cn, subjectTone } from "@/lib/utils";
 
 export function SessionStatusBadge({ status }: { status: Session["status"] }) {
   const tone =
@@ -34,12 +34,13 @@ export function NextSessionCard({
   const directory = useDirectory();
   const otherId = role === "student" ? session.tutor_id : session.student_id;
   const other = otherId ? directory.nameFor(otherId) : null;
+  const tone = subjectTone(session.subject);
   return (
-    <Card className="overflow-hidden border-indigo-200 bg-gradient-to-br from-indigo-50 to-white">
+    <Card className={cn("overflow-hidden", tone.bg, tone.border)}>
       <CardBody className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-indigo-500">
-            Next session
+          <p className={cn("text-xs font-bold uppercase tracking-wide", tone.text)}>
+            Next session · {session.subject}
           </p>
           <h3 className="mt-1 text-xl font-extrabold text-slate-900">
             {session.title}
@@ -106,11 +107,14 @@ export function UpcomingSessionList({
         const isTutor = s.tutor_id === selfId;
         const otherId = isTutor ? s.student_id : s.tutor_id;
         const other = otherId ? directory.nameFor(otherId) : "Whole class";
+        const tone = subjectTone(s.subject);
         return (
           <li
             key={s.id}
             className={cn(
-              "flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3",
+              "flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3",
+              tone.bg,
+              tone.border,
               s.status !== "scheduled" && "opacity-70",
             )}
           >

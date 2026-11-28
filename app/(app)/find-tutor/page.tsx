@@ -301,7 +301,7 @@ function BookingPanel({
           </Button>
         </div>
         <p className="text-center text-xs text-slate-400">
-          45-minute sessions · Eastern time · free
+          Eastern time · free
         </p>
       </div>
     </CardBody>

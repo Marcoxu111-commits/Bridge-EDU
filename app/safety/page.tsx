@@ -33,7 +33,7 @@ const SECTIONS = [
       "Group classes always have an assigned adult supervisor who can join any session.",
       "Administrators can join any session room and review the session chat log when a concern is reported.",
       "Session chat is stored on the platform (not on the video provider), so it can be reviewed for safety.",
-      "One-on-one sessions are limited to 45 minutes and are always tied to a booked, named session.",
+      "One-on-one sessions are always tied to a booked, named session.",
     ],
   },
   {

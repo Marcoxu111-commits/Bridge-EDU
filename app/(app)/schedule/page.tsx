@@ -130,7 +130,7 @@ function TutorSchedule() {
         <Card>
           <CardHeader
             title="My weekly availability"
-            subtitle="Students can book 45-minute sessions inside these windows (Eastern time)."
+            subtitle="Students can book sessions inside these windows (Eastern time)."
           />
           <CardBody className="space-y-2.5">
             {[0, 1, 2, 3, 4, 5, 6].map((weekday) => (

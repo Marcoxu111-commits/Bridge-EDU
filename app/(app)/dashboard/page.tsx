@@ -13,6 +13,8 @@ import {
 import { apiGet } from "@/lib/api-client";
 import { useSession } from "@/lib/hooks/use-session";
 import { formatDateTime } from "@/lib/time";
+import { QuickFeedback } from "@/components/features/quick-feedback";
+import { cn, subjectTone } from "@/lib/utils";
 import type { Class, Resource, Session } from "@/lib/types";
 import {
   Badge,
@@ -125,6 +127,9 @@ function StudentDashboard() {
   const myClassIds = new Set((enrollments.data?.enrollments ?? []).map((e) => e.class_id));
   const myClassNames = new Map(
     (classes.data?.classes ?? []).map((c) => [c.id, c.name]),
+  );
+  const myClassSubjects = new Map(
+    (classes.data?.classes ?? []).map((c) => [c.id, c.subject]),
   );
   const submittedIds = new Set(
     (submissions.data?.submissions ?? []).map((s) => s.homework_id),
@@ -262,28 +267,42 @@ function StudentDashboard() {
                 </p>
               ) : (
                 <ul className="space-y-2.5">
-                  {homeworkDue.map((hw) => (
-                    <li key={hw.id} className="rounded-xl border border-slate-200 p-3">
-                      <p className="text-sm font-bold text-slate-900">{hw.title}</p>
-                      <p className="mt-0.5 text-xs text-slate-500">
-                        {hw.class_id
-                          ? myClassNames.get(hw.class_id) ?? "Class"
-                          : "General"}{" "}
-                        · due {formatDateTime(hw.due_at as string)}
-                      </p>
-                      <Link
-                        href={`/classes/${hw.class_id ?? ""}`}
-                        className="mt-1.5 inline-block text-xs font-bold text-indigo-600 hover:underline"
+                  {homeworkDue.map((hw) => {
+                    const tone = subjectTone(
+                      hw.subject ??
+                        (hw.class_id ? myClassSubjects.get(hw.class_id) : null),
+                    );
+                    return (
+                      <li
+                        key={hw.id}
+                        className={cn("rounded-xl border p-3", tone.bg, tone.border)}
                       >
-                        Open homework →
-                      </Link>
-                    </li>
-                  ))}
+                        <p className="text-sm font-bold text-slate-900">{hw.title}</p>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {hw.class_id
+                            ? myClassNames.get(hw.class_id) ?? "Class"
+                            : "General"}{" "}
+                          · due {formatDateTime(hw.due_at as string)}
+                        </p>
+                        <Link
+                          href={`/classes/${hw.class_id ?? ""}`}
+                          className={cn(
+                            "mt-1.5 inline-block text-xs font-bold hover:underline",
+                            tone.text,
+                          )}
+                        >
+                          Open homework →
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </CardBody>
           </Card>
         </div>
+
+        <QuickFeedback />
       </div>
     </>
   );

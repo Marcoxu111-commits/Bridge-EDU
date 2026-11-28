@@ -32,6 +32,11 @@ body {
   @apply bg-slate-50 text-slate-900 antialiased;
 }
 
+/* Slightly larger overall UI: scales every rem-based Tailwind size up ~6%. */
+html {
+  font-size: 17px;
+}
+
 ::selection {
   @apply bg-indigo-100;
 }

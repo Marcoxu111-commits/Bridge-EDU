@@ -296,7 +296,7 @@ export default function TutorRegisterPage() {
                 <StepIntro
                   icon={<Clock className="h-5 w-5" />}
                   title="When can you tutor?"
-                  text="Students book 45-minute sessions inside these windows (Eastern time). You set the caps so it never becomes too much."
+                  text="Students book sessions inside these windows (Eastern time). You set the caps so it never becomes too much."
                 />
                 <div className="space-y-2.5">
                   {[0, 1, 2, 3, 4, 5, 6].map((weekday) => (
