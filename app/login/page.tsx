@@ -24,10 +24,7 @@ const ROLE_ICON: Record<string, typeof GraduationCap> = {
 
 export default function LoginPage() {
   const router = useRouter();
-  const { me, isLoading, refresh } = useSession();
-  const demoAccounts: { id: string; full_name: string; role: string }[] =
-    me?.demoAccounts ?? [];
-  const demoMode = me?.demoMode ?? null;
+  const { me, isLoading, refresh, demoMode, demoAccounts } = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);

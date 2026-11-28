@@ -8,6 +8,9 @@ export async function GET(req: NextRequest) {
   const base = {
     demoMode: isDemoMode(),
     videoConfigured: isVideoConfigured(),
+    /** Explicit null so clients can distinguish "signed out" from a payload
+     * that simply has no user fields. */
+    profile: null,
   };
   if (!user) {
     if (isDemoMode()) {
@@ -24,5 +27,5 @@ export async function GET(req: NextRequest) {
     }
     return NextResponse.json(base);
   }
-  return NextResponse.json({ ...user, ...base });
+  return NextResponse.json({ ...base, ...user });
 }
