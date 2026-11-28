@@ -48,8 +48,8 @@ const FEATURES = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#FAF8F2]">
-      <header className="sticky top-0 z-40 border-b border-[#eceadf] bg-[#FAF8F2]/85 backdrop-blur">
+    <div className="min-h-screen bg-[#F7F2E7]">
+      <header className="sticky top-0 z-40 border-b border-[#e5dfcd] bg-[#F7F2E7]/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 font-extrabold text-white">
@@ -62,19 +62,19 @@ export default function LandingPage() {
           <nav className="flex items-center gap-1.5 text-sm font-semibold text-slate-600">
             <a
               href="#features"
-              className="hidden rounded-lg px-3 py-2 hover:bg-slate-100 sm:block"
+              className="hidden rounded-lg px-3 py-2 hover:bg-[#eee8d9] sm:block"
             >
               Features
             </a>
             <Link
               href="/safety"
-              className="hidden rounded-lg px-3 py-2 hover:bg-slate-100 sm:block"
+              className="hidden rounded-lg px-3 py-2 hover:bg-[#eee8d9] sm:block"
             >
               Safety
             </Link>
             <Link
               href="/login"
-              className="rounded-lg px-3 py-2 hover:bg-slate-100"
+              className="rounded-lg px-3 py-2 hover:bg-[#eee8d9]"
             >
               Sign in
             </Link>
@@ -86,7 +86,7 @@ export default function LandingPage() {
       </header>
 
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#f2efe6] via-[#FAF8F2] to-[#FAF8F2]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#efe9d9] via-[#F7F2E7] to-[#F7F2E7]" />
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
@@ -178,7 +178,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-[#F3F0E8] py-16">
+      <section className="bg-[#EFE9DA] py-16">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
@@ -246,7 +246,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-100 py-10">
+      <footer className="border-t border-[#e5dfcd] py-10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-sm text-slate-500">
           <p>© {new Date().getFullYear()} Bridge EDU. A student-led pilot.</p>
           <div className="flex gap-4 font-semibold">
