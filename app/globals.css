@@ -160,6 +160,27 @@ html {
 .app-dark .bg-white {
   background-color: #141417;
 }
+.app-dark .border-slate-300 {
+  border-color: #232327;
+}
+
+/* Solid boxes in dark mode: no visible card outlines. */
+.app-dark .border-slate-100,
+.app-dark .border-slate-200,
+.app-dark .border-indigo-100,
+.app-dark .border-indigo-200,
+.app-dark .border-indigo-300,
+.app-dark .border-indigo-400,
+.app-dark .border-violet-200,
+.app-dark .border-sky-200,
+.app-dark .border-emerald-200,
+.app-dark .border-amber-200,
+.app-dark .border-amber-300,
+.app-dark .border-rose-200,
+.app-dark .border-rose-300,
+.app-dark .border-orange-200 {
+  border-color: transparent;
+}
 .app-dark .bg-white\/90 {
   background-color: rgb(20 20 23 / 0.94);
 }
