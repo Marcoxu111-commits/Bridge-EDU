@@ -3,64 +3,86 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
+  AlignLeft,
+  BookMarked,
   BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
-  Clock,
+  ClipboardList,
+  Headphones,
   Info,
-  Sigma,
+  Layers,
+  MessageCircle,
+  PenLine,
   ShieldCheck,
   X,
 } from "lucide-react";
 import { LinkButton } from "@/components/ui/core";
 import { cn } from "@/lib/utils";
 
-const SUBJECTS = [
+const ENGLISH_TRACKS = [
   {
-    key: "Math",
-    icon: Sigma,
-    title: "Math",
-    blurb: "Number sense, fractions, algebra, geometry and word problems — matched to the student's grade.",
-    points: ["Grade-band diagnostics", "Slope, fractions and equation practice", "Weekly math circles"],
-    href: "/resources?subject=Math",
-  },
-  {
-    key: "English",
+    key: "Grammar",
     icon: BookOpen,
-    title: "English",
-    blurb: "Reading fluency, vocabulary, grammar and writing structure, including curriculum-matched class packs.",
-    points: ["Reading circles", "Pronunciation guides", "Ethiopia Curriculum — Level 4 English"],
-    href: "/resources?subject=English",
+    blurb: "Parts of speech, verb tenses and subject–verb agreement, taught through short lessons and quick practice sets.",
+    points: ["Verb tense drills", "Agreement and articles", "Common mistakes clinic"],
   },
   {
-    key: "Science",
-    icon: Sigma,
-    title: "Science",
-    blurb: "General science support: study plans, terminology and problem-solving for middle and high school.",
-    points: ["Study plan templates", "Science term pronunciation", "Homework help"],
-    href: "/resources?subject=Science",
+    key: "Sentence structure",
+    icon: AlignLeft,
+    blurb: "From simple sentences to compound and complex forms, with clauses, fragments and punctuation patterns.",
+    points: ["Simple → compound → complex", "Clauses and fragments", "Punctuation patterns"],
   },
   {
-    key: "Study skills",
-    icon: Clock,
-    title: "Study skills",
-    blurb: "Printable, low-data study packs, flashcards and planning templates that work without reliable internet.",
-    points: ["Offline study packs", "Flashcards", "Weekly planning templates"],
-    href: "/resources",
+    key: "Essay writing",
+    icon: PenLine,
+    blurb: "Thesis statements, paragraph structure and persuasive essays, with outline templates and peer review.",
+    points: ["Thesis practice", "Paragraph and outline templates", "Persuasive essay checklists"],
+  },
+  {
+    key: "Reading comprehension",
+    icon: BookMarked,
+    blurb: "Main idea, inference and text evidence, practiced with guided passages at every level.",
+    points: ["Guided passages", "Main idea and inference", "Finding text evidence"],
+  },
+  {
+    key: "Vocabulary",
+    icon: Layers,
+    blurb: "Word lists taught in context, with printable low-data flashcards and weekly review sets.",
+    points: ["Context-based word lists", "Printable flashcards", "Weekly review sets"],
+  },
+  {
+    key: "Real-world practice",
+    icon: MessageCircle,
+    blurb: "Everyday reading and writing: emails, messages, forms, applications and conversation practice.",
+    points: ["Email and message writing", "Forms and applications", "Conversation practice"],
+  },
+  {
+    key: "Pronunciation & speaking",
+    icon: Headphones,
+    blurb: "Audio guides for tricky English sounds, minimal pairs and read-aloud practice for class.",
+    points: ["Sound guides with audio", "Minimal pairs practice", "Read-aloud recordings"],
+  },
+  {
+    key: "Exam & homework help",
+    icon: ClipboardList,
+    blurb: "Homework walk-throughs and exam-style questions, matched to the class curriculum.",
+    points: ["Homework walk-throughs", "Exam-style questions", "Curriculum-matched packs"],
   },
 ];
 
 export function SiteHeader() {
   const [bannerOpen, setBannerOpen] = useState(true);
   const [exploreOpen, setExploreOpen] = useState(false);
-  const [active, setActive] = useState(SUBJECTS[0].key);
-  const activeSubject = SUBJECTS.find((s) => s.key === active) ?? SUBJECTS[0];
+  const [active, setActive] = useState(ENGLISH_TRACKS[0].key);
+  const activeTrack =
+    ENGLISH_TRACKS.find((t) => t.key === active) ?? ENGLISH_TRACKS[0];
 
   return (
     <header className="sticky top-0 z-40">
       {bannerOpen && (
-        <div className="border-b border-[#e5dfcd] bg-[#eef1f7]">
+        <div className="border-b border-[#e7e4da] bg-[#f4f3ee]">
           <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:px-6">
             <Info className="h-4 w-4 shrink-0 text-[#0B1C46]" />
             <p className="text-sm text-slate-700">
@@ -84,14 +106,14 @@ export function SiteHeader() {
         </div>
       )}
 
-      <div className="border-b border-[#e5dfcd] bg-[#F7F2E7]/90 backdrop-blur">
+      <div className="border-b border-[#e7e4da] bg-[#FDFCF9]/75 backdrop-blur">
         <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6">
           <div className="relative flex items-center">
             <button
               onClick={() => setExploreOpen((o) => !o)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#eee8d9]",
-                exploreOpen && "bg-[#eee8d9]",
+                "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#f0eee7]",
+                exploreOpen && "bg-[#f0eee7]",
               )}
             >
               Explore
@@ -111,13 +133,13 @@ export function SiteHeader() {
           <div className="flex items-center justify-end gap-1.5">
             <Link
               href="/safety"
-              className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#eee8d9] sm:block"
+              className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#f0eee7] sm:block"
             >
               Safety
             </Link>
             <Link
               href="/login"
-              className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#eee8d9]"
+              className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#f0eee7]"
             >
               Sign in
             </Link>
@@ -133,37 +155,40 @@ export function SiteHeader() {
             onMouseLeave={() => setExploreOpen(false)}
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="overflow-hidden rounded-2xl border border-[#e5dfcd] bg-white shadow-xl">
+              <div className="overflow-hidden rounded-2xl border border-[#e7e4da] bg-white/95 shadow-xl backdrop-blur">
                 <div className="grid md:grid-cols-[300px_1fr]">
                   <div className="border-b border-slate-100 p-3 md:border-b-0 md:border-r">
-                    {SUBJECTS.map((s) => (
+                    <p className="px-4 pb-2 pt-1 text-xs font-bold uppercase tracking-wide text-slate-400">
+                      English
+                    </p>
+                    {ENGLISH_TRACKS.map((t) => (
                       <button
-                        key={s.key}
-                        onClick={() => setActive(s.key)}
+                        key={t.key}
+                        onClick={() => setActive(t.key)}
                         className={cn(
-                          "flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-700",
-                          active === s.key
-                            ? "bg-indigo-50 text-[#0B1C46]"
+                          "flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-left text-sm font-semibold text-slate-700",
+                          active === t.key
+                            ? "bg-[#eef2fd] text-[#0B1C46]"
                             : "hover:bg-slate-50",
                         )}
                       >
-                        {s.title}
+                        {t.key}
                         <ChevronRight className="h-4 w-4 text-slate-400" />
                       </button>
                     ))}
                   </div>
                   <div className="p-7">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
-                      <activeSubject.icon className="h-3.5 w-3.5" /> {activeSubject.title}
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#eef2fd] px-2.5 py-1 text-xs font-semibold text-[#2645a6]">
+                      <activeTrack.icon className="h-3.5 w-3.5" /> {activeTrack.key}
                     </span>
                     <h3 className="mt-3 text-xl font-bold text-slate-900">
-                      {activeSubject.title} support at every level
+                      {activeTrack.key} — inside the English program
                     </h3>
                     <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-600">
-                      {activeSubject.blurb}
+                      {activeTrack.blurb}
                     </p>
                     <ul className="mt-4 space-y-2">
-                      {activeSubject.points.map((pt) => (
+                      {activeTrack.points.map((pt) => (
                         <li key={pt} className="flex items-center gap-2 text-sm text-slate-600">
                           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                           {pt}
@@ -171,11 +196,11 @@ export function SiteHeader() {
                       ))}
                     </ul>
                     <Link
-                      href={activeSubject.href}
+                      href="/resources?subject=English"
                       onClick={() => setExploreOpen(false)}
                       className="mt-4 inline-block text-sm font-bold text-[#0B1C46] hover:underline"
                     >
-                      Browse {activeSubject.title.toLowerCase()} resources →
+                      Browse English resources →
                     </Link>
                   </div>
                 </div>

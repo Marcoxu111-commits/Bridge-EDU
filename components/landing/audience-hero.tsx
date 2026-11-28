@@ -76,7 +76,7 @@ export function AudienceHero() {
   return (
     <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-10">
       {/* audience tabs, Khan-style underline */}
-      <div className="border-b border-[#e0d9c8]">
+      <div className="border-b border-[#e7e4da]">
         <nav className="flex gap-6">
           {AUDIENCES.map((a) => (
             <button

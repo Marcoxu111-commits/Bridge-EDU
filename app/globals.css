@@ -6,6 +6,18 @@
   /* Editorial serif for headings and bold emphasis, per the Bridge EDU brand */
   --font-serif: "Times New Roman", Times, Georgia, serif;
 
+  /* Brand royal blue (#4169E1) — every blue hue maps here */
+  --color-sky-50: #eef2fd;
+  --color-sky-100: #dde6fb;
+  --color-sky-200: #c2d1f7;
+  --color-sky-300: #9ab4f1;
+  --color-sky-400: #6b8cea;
+  --color-sky-500: #4169e1;
+  --color-sky-600: #3057c9;
+  --color-sky-700: #2645a6;
+  --color-sky-800: #1d3680;
+  --color-sky-900: #16265c;
+
   /* Bridge EDU brand navy (#0B1C46). Overrides the default indigo and violet
      scales so every purple hue across the app renders in the brand navy. */
   --color-indigo-50: #f0f3fa;
@@ -84,16 +96,16 @@ html {
   --color-violet-800: #d3dff4;
   --color-violet-900: #e9effb;
 
-  --color-sky-50: #0d2233;
-  --color-sky-100: #123047;
-  --color-sky-200: #1b4365;
-  --color-sky-300: #2b608c;
-  --color-sky-400: #3f88c0;
-  --color-sky-500: #56a8dc;
-  --color-sky-600: #74c0ea;
-  --color-sky-700: #98d4f2;
-  --color-sky-800: #bfe4f9;
-  --color-sky-900: #ddf0fc;
+  --color-sky-50: #111218;
+  --color-sky-100: #161923;
+  --color-sky-200: #1f2436;
+  --color-sky-300: #2a3352;
+  --color-sky-400: #4f6fce;
+  --color-sky-500: #6d8ff0;
+  --color-sky-600: #8baaf2;
+  --color-sky-700: #a8c1f6;
+  --color-sky-800: #c6d6fa;
+  --color-sky-900: #e2ebfd;
 
   --color-emerald-50: #0c2b21;
   --color-emerald-100: #11392c;
@@ -215,4 +227,12 @@ strong,
 .font-extrabold {
   font-family: var(--font-serif);
   letter-spacing: -0.01em;
+}
+
+/* Pearl white landing background with a soft glossy glaze */
+.pearl-glaze {
+  background:
+    radial-gradient(1100px 520px at 15% -8%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(900px 480px at 95% 0%, rgba(243, 241, 233, 0.9) 0%, rgba(243, 241, 233, 0) 60%),
+    linear-gradient(180deg, #fdfcf9 0%, #faf9f4 55%, #f5f3ec 100%);
 }

@@ -27,7 +27,7 @@ export function LearningIllustration() {
       </g>
       {/* set square */}
       <polygon points="70,290 190,290 70,170" fill="#8FA9DA" />
-      <polygon points="100,262 138,262 100,224" fill="#F7F2E7" />
+      <polygon points="100,262 138,262 100,224" fill="#FDFCF9" />
       {/* star */}
       <path
         d="M62 84 l10 24 24 10 -24 10 -10 24 -10 -24 -24 -10 24 -10 z"
@@ -61,7 +61,7 @@ export function ResultsIllustration() {
       {/* bars */}
       <rect x="70" y="230" width="90" height="110" rx="10" fill="#E88B39" />
       <rect x="180" y="180" width="90" height="160" rx="10" fill="#F2B53C" />
-      <rect x="290" y="120" width="90" height="220" rx="10" fill="#56A8DC" />
+      <rect x="290" y="120" width="90" height="220" rx="10" fill="#4169E1" />
       <rect x="400" y="70" width="90" height="270" rx="10" fill="#F2A5C4" />
       {/* flag on tallest bar */}
       <rect x="442" y="18" width="4" height="56" fill="#0B1C46" />

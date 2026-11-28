@@ -33,7 +33,7 @@ const RESULTS_POINTS = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#F7F2E7]">
+    <div className="pearl-glaze min-h-screen">
       <SiteHeader />
 
       {/* hero with audience tabs + product panels */}
@@ -97,7 +97,7 @@ export default function LandingPage() {
       </section>
 
       {/* learner results */}
-      <section className="bg-[#EFE9DA] py-20">
+      <section className="bg-[#F4F2EA] py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <ResultsIllustration />
@@ -202,7 +202,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer className="border-t border-[#e5dfcd] py-10">
+      <footer className="border-t border-[#e7e4da] py-10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-sm text-slate-500">
           <p>© {new Date().getFullYear()} Bridge EDU. A student-led pilot.</p>
           <div className="flex gap-4 font-semibold">
