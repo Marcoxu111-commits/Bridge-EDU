@@ -37,7 +37,7 @@ const AUDIENCES: Audience[] = [
       "Class materials, homework and recordings in one place",
     ],
     primary: { label: "Register as a student", href: "/register/student" },
-    secondary: { label: "Take a sample diagnostic", href: "/assessment" },
+    secondary: { label: "See how it works", href: "/how-it-works" },
   },
   {
     key: "Tutors",
@@ -51,7 +51,7 @@ const AUDIENCES: Audience[] = [
       "Supervised sessions with clear standards",
     ],
     primary: { label: "Volunteer as a tutor", href: "/register/tutor" },
-    secondary: { label: "See the teaching simulation", href: "/register/tutor" },
+    secondary: { label: "See the tutor program", href: "/for-tutors" },
   },
   {
     key: "Families",

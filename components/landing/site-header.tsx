@@ -132,6 +132,12 @@ export function SiteHeader() {
 
           <div className="flex items-center justify-end gap-1.5">
             <Link
+              href="/how-it-works"
+              className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#f0eee7] sm:block"
+            >
+              How it works
+            </Link>
+            <Link
               href="/safety"
               className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#f0eee7] sm:block"
             >
