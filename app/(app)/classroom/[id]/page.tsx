@@ -137,7 +137,7 @@ function Classroom({ sessionId }: { sessionId: string }) {
       <div className="mt-4 grid gap-5 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-4">
           <Card className="overflow-hidden">
-            <div className="relative aspect-video w-full bg-slate-900">
+            <div className="relative aspect-video w-full bg-[#0a1122]">
               {join?.demo ? (
                 <DemoVideoPanel session={session} role={join.role} />
               ) : join?.roomUrl && join.token ? (
@@ -150,7 +150,7 @@ function Classroom({ sessionId }: { sessionId: string }) {
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
                   <Spinner className="h-8 w-8" />
-                  <p className="mt-3 text-sm text-slate-300">Preparing the room…</p>
+                  <p className="mt-3 text-sm text-[#a7b4cf]">Preparing the room…</p>
                   {joinMutation.isError && (
                     <p className="mt-2 max-w-sm text-center text-xs text-rose-300">
                       {(joinMutation.error as Error).message}
@@ -207,11 +207,11 @@ function DemoVideoPanel({
   role: string;
 }) {
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 p-6 text-center">
+    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#101c33] to-[#070d1a] p-6 text-center">
       <Badge tone="indigo">
         <MonitorPlay className="h-3 w-3" /> Demo classroom
       </Badge>
-      <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">
+      <p className="mt-3 max-w-md text-sm leading-relaxed text-[#a7b4cf]">
         Video is not configured on this deployment (no Daily.co API key yet), so
         this is a preview of the supervised classroom. In the real room:{" "}
         <strong className="text-white">tutor + student video</strong>, a{" "}
@@ -226,21 +226,21 @@ function DemoVideoPanel({
               className={cn(
                 "flex h-20 w-28 items-center justify-center rounded-xl border text-xs font-bold",
                 i === 0
-                  ? "border-indigo-400 bg-indigo-500/20 text-indigo-200"
+                  ? "border-[#5f7bb0] bg-[#2c4a80]/25 text-[#b9c9ef]"
                   : i === 2
-                    ? "border-amber-400/60 bg-amber-500/10 text-amber-200"
-                    : "border-slate-500 bg-slate-700/50 text-slate-300",
+                    ? "border-[#8a6a24]/70 bg-[#d99f2b]/10 text-[#f3cf80]"
+                    : "border-[#33425f] bg-[#1a2745]/60 text-[#c6d2e8]",
               )}
             >
               🎥 {label}
             </div>
-            <span className="text-[10px] text-slate-400">
+            <span className="text-[10px] text-[#7d8ba8]">
               {i === 0 ? "camera on" : "invited"}
             </span>
           </div>
         ))}
       </div>
-      <p className="mt-4 text-[11px] text-slate-500">Room: {session.id}</p>
+      <p className="mt-4 text-[11px] text-[#7d8ba8]">Room: {session.id}</p>
     </div>
   );
 }

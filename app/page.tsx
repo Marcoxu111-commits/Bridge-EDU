@@ -87,6 +87,34 @@ export default function LandingPage() {
 
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-indigo-50/80 via-white to-white" />
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox="0 0 1440 780"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          {/* topographic contour cluster — upper right */}
+          <g className="topo-pulse" fill="none" stroke="#0B1C46" strokeLinecap="round">
+            <ellipse cx="1180" cy="80" rx="580" ry="340" strokeWidth="1.1" strokeOpacity="0.08" transform="rotate(-9 1180 80)" />
+            <ellipse cx="1190" cy="88" rx="505" ry="285" strokeWidth="1.1" strokeOpacity="0.10" transform="rotate(-7 1190 88)" />
+            <ellipse cx="1200" cy="96" rx="430" ry="232" strokeWidth="1.1" strokeOpacity="0.12" transform="rotate(-5 1200 96)" />
+            <ellipse cx="1210" cy="104" rx="356" ry="184" strokeWidth="1.1" strokeOpacity="0.13" transform="rotate(-3 1210 104)" />
+            <ellipse cx="1220" cy="112" rx="284" ry="140" strokeWidth="1.1" strokeOpacity="0.15" transform="rotate(-1 1220 112)" />
+            <ellipse cx="1230" cy="120" rx="214" ry="102" strokeWidth="1.1" strokeOpacity="0.17" transform="rotate(1 1230 120)" />
+            <ellipse cx="1240" cy="128" rx="148" ry="68" strokeWidth="1.1" strokeOpacity="0.19" transform="rotate(3 1240 128)" />
+            <ellipse cx="1248" cy="136" rx="88" ry="40" strokeWidth="1.1" strokeOpacity="0.21" transform="rotate(5 1248 136)" />
+          </g>
+          {/* topographic contour cluster — lower left */}
+          <g className="topo-pulse-alt" fill="none" stroke="#0B1C46" strokeLinecap="round">
+            <ellipse cx="130" cy="700" rx="520" ry="280" strokeWidth="1.1" strokeOpacity="0.08" transform="rotate(7 130 700)" />
+            <ellipse cx="140" cy="692" rx="446" ry="232" strokeWidth="1.1" strokeOpacity="0.10" transform="rotate(5 140 692)" />
+            <ellipse cx="150" cy="684" rx="372" ry="188" strokeWidth="1.1" strokeOpacity="0.12" transform="rotate(3 150 684)" />
+            <ellipse cx="160" cy="676" rx="300" ry="148" strokeWidth="1.1" strokeOpacity="0.14" transform="rotate(1 160 676)" />
+            <ellipse cx="170" cy="668" rx="230" ry="112" strokeWidth="1.1" strokeOpacity="0.16" transform="rotate(-1 170 668)" />
+            <ellipse cx="180" cy="660" rx="162" ry="78" strokeWidth="1.1" strokeOpacity="0.18" transform="rotate(-3 180 660)" />
+            <ellipse cx="188" cy="652" rx="98" ry="46" strokeWidth="1.1" strokeOpacity="0.20" transform="rotate(-5 188 652)" />
+          </g>
+        </svg>
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:pt-24">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-bold text-indigo-700 shadow-sm">
             <Sparkles className="h-3.5 w-3.5" /> Built with students, for the Bridge EDU pilot
