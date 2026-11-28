@@ -48,8 +48,8 @@ const FEATURES = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/80 backdrop-blur">
+    <div className="min-h-screen bg-[#FAF8F2]">
+      <header className="sticky top-0 z-40 border-b border-[#eceadf] bg-[#FAF8F2]/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 font-extrabold text-white">
@@ -86,7 +86,7 @@ export default function LandingPage() {
       </header>
 
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-indigo-50/80 via-white to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#f2efe6] via-[#FAF8F2] to-[#FAF8F2]" />
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
@@ -178,7 +178,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-16">
+      <section className="bg-[#F3F0E8] py-16">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>

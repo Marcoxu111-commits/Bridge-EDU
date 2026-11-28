@@ -48,24 +48,24 @@ html {
    ============================================================ */
 .app-dark {
   color-scheme: dark;
-  --tw-ring-offset-color: #0d1526;
+  --tw-ring-offset-color: #0e0e10;
 
   /* near-black navy surfaces for low shades, light tones for text shades */
-  --color-slate-50: #0d1526;
-  --color-slate-100: #16213a;
-  --color-slate-200: #223050;
-  --color-slate-300: #3c4d74;
-  --color-slate-400: #8091b2;
-  --color-slate-500: #9aa7c4;
-  --color-slate-600: #b6c1da;
-  --color-slate-700: #cdd6ea;
-  --color-slate-800: #e2e8f4;
-  --color-slate-900: #f3f6fc;
+  --color-slate-50: #0e0e10;
+  --color-slate-100: #17171a;
+  --color-slate-200: #27272b;
+  --color-slate-300: #3f3f46;
+  --color-slate-400: #8b8b93;
+  --color-slate-500: #a1a1a9;
+  --color-slate-600: #babac1;
+  --color-slate-700: #cfcfd5;
+  --color-slate-800: #e4e4e8;
+  --color-slate-900: #f4f4f6;
 
-  --color-indigo-50: #14203c;
-  --color-indigo-100: #1a2a4d;
-  --color-indigo-200: #23375f;
-  --color-indigo-300: #33507f;
+  --color-indigo-50: #17171b;
+  --color-indigo-100: #1d1d22;
+  --color-indigo-200: #26262c;
+  --color-indigo-300: #35353d;
   --color-indigo-400: #4a6da6;
   --color-indigo-500: #6d8cc2;
   --color-indigo-600: #8fa9da;
@@ -73,10 +73,10 @@ html {
   --color-indigo-800: #d3dff4;
   --color-indigo-900: #e9effb;
 
-  --color-violet-50: #14203c;
-  --color-violet-100: #1a2a4d;
-  --color-violet-200: #23375f;
-  --color-violet-300: #33507f;
+  --color-violet-50: #17171b;
+  --color-violet-100: #1d1d22;
+  --color-violet-200: #26262c;
+  --color-violet-300: #35353d;
   --color-violet-400: #4a6da6;
   --color-violet-500: #6d8cc2;
   --color-violet-600: #8fa9da;
@@ -146,13 +146,13 @@ html {
 /* Dual-role shade fixes: "600" is light (for link/label text on dark),
    so solid backgrounds built on it get their own darker values. */
 .app-dark .bg-white {
-  background-color: #101a30;
+  background-color: #141417;
 }
 .app-dark .bg-white\/90 {
-  background-color: rgb(16 26 48 / 0.94);
+  background-color: rgb(20 20 23 / 0.94);
 }
 .app-dark .bg-slate-900\/40 {
-  background-color: rgb(3 7 18 / 0.55);
+  background-color: rgb(0 0 0 / 0.55);
 }
 .app-dark .bg-indigo-600 {
   background-color: #2c4a80;
