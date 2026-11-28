@@ -3,6 +3,8 @@
 
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  /* Editorial serif for headings and bold emphasis, per the Bridge EDU brand */
+  --font-serif: "Times New Roman", Times, Georgia, serif;
 
   /* Bridge EDU brand navy (#0B1C46). Overrides the default indigo and violet
      scales so every purple hue across the app renders in the brand navy. */
@@ -200,4 +202,17 @@ html {
 
 ::selection {
   @apply bg-indigo-100;
+}
+
+/* Editorial typography: serif for titles, headings and bolded words
+   (buttons, badges and labels stay sans — they use font-semibold). */
+h1,
+h2,
+h3,
+h4,
+strong,
+.font-bold,
+.font-extrabold {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
 }

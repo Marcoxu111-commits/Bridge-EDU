@@ -158,7 +158,7 @@ function StudentDashboard() {
   return (
     <>
       <PageHeader
-        title={`Hi ${me.profile.full_name.split(" ")[0]} 👋`}
+        title={`Welcome back, ${me.profile.full_name.split(" ")[0]}`}
         subtitle="Here is what is happening with your learning this week."
       />
       <div className="space-y-6">
@@ -263,7 +263,7 @@ function StudentDashboard() {
             <CardBody>
               {homeworkDue.length === 0 ? (
                 <p className="py-6 text-center text-sm text-slate-400">
-                  Nothing due right now 🎉
+                  Nothing due right now
                 </p>
               ) : (
                 <ul className="space-y-2.5">

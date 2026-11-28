@@ -121,9 +121,7 @@ export default function LandingPage() {
           </span>
           <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-6xl">
             Free peer tutoring that{" "}
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-500 bg-clip-text text-transparent">
-              actually reaches students
-            </span>
+            <span className="text-[#0B1C46]">actually reaches students</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
             Bridge EDU connects students in low-income and under-resourced

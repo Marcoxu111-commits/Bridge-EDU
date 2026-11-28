@@ -409,7 +409,7 @@ export default function StudentRegisterPage() {
                   <CheckCircle2 className="h-8 w-8" />
                 </span>
                 <h2 className="mt-4 text-2xl font-extrabold text-slate-900">
-                  You&apos;re registered! 🎉
+                  You&apos;re registered
                 </h2>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
                   Next: take a short math or English diagnostic. It tells your

@@ -276,7 +276,7 @@ function ChatPanel({
       <div className="flex-1 space-y-2.5 overflow-y-auto px-4 py-3">
         {messages.length === 0 && (
           <p className="py-8 text-center text-sm text-slate-400">
-            Say hi to get started 👋
+            Say hello to get started
           </p>
         )}
         {messages.map((m) => (
