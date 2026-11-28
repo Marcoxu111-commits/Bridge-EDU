@@ -34,22 +34,22 @@ export function DeltaChart({
             x2={width - pad}
             y1={y(v)}
             y2={y(v)}
-            stroke="#24324e"
+            stroke="#e2e8f0"
             strokeDasharray="4 4"
           />
-          <text x={4} y={y(v) + 4} fontSize="10" fill="#8091b2">
+          <text x={4} y={y(v) + 4} fontSize="10" fill="#94a3b8">
             {v}%
           </text>
         </g>
       ))}
-      <path d={path} fill="none" stroke="#8FA9DA" strokeWidth={3} strokeLinecap="round" />
+      <path d={path} fill="none" stroke="#4169E1" strokeWidth={3} strokeLinecap="round" />
       {coords.map((c) => (
         <g key={c.label}>
-          <circle cx={c.x} cy={c.y} r={5} fill="#8FA9DA" />
-          <text x={c.x} y={c.y - 10} fontSize="10" textAnchor="middle" fill="#cdd6ea" fontWeight="700">
+          <circle cx={c.x} cy={c.y} r={5} fill="#4169E1" />
+          <text x={c.x} y={c.y - 10} fontSize="10" textAnchor="middle" fill="#334155" fontWeight="700">
             {c.value}%
           </text>
-          <text x={c.x} y={height - 6} fontSize="9" textAnchor="middle" fill="#8091b2">
+          <text x={c.x} y={height - 6} fontSize="9" textAnchor="middle" fill="#94a3b8">
             {c.label}
           </text>
         </g>
