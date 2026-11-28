@@ -16,23 +16,23 @@ import { LinkButton } from "@/components/ui/core";
 const FEATURES = [
   {
     icon: GraduationCap,
-    title: "Registration that respects students",
-    text: "Sign up in minutes: grade, school, subjects you need help with, languages you speak, and a guardian consent step built in.",
+    title: "Simple registration",
+    text: "Students sign up in minutes with their grade, school, subjects and languages. Guardian consent is part of the process.",
   },
   {
     icon: Sparkles,
     title: "Universal diagnostics",
-    text: "A short math and English diagnostic finds your exact knowledge gaps — so sessions target what you actually need, not a generic curriculum.",
+    text: "A short math and English assessment identifies each student's knowledge gaps, so tutoring time focuses on exactly what is needed.",
   },
   {
     icon: CalendarCheck,
     title: "Scheduling that fits real life",
-    text: "Pick a tutor, see their real openings, and book recurring weekly sessions in a couple of clicks.",
+    text: "Choose a tutor, view their availability, and book recurring weekly sessions.",
   },
   {
     icon: MonitorPlay,
     title: "Supervised virtual classroom",
-    text: "Video, chat, and lesson tools in one place — with an adult supervisor and a one-tap report button on every session.",
+    text: "Video and chat in one place, with an adult supervisor on group classes and a report option on every session.",
   },
   {
     icon: BookOpen,
@@ -42,7 +42,7 @@ const FEATURES = [
   {
     icon: LineChart,
     title: "Growth you can measure",
-    text: "Compare your first diagnostic to your latest one. Students see their delta growth; tutors see the impact of their volunteer hours.",
+    text: "Diagnostics before and after tutoring show each student's progress. Tutors build a record of their volunteer hours and impact.",
   },
 ];
 
@@ -117,16 +117,16 @@ export default function LandingPage() {
         </svg>
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:pt-24">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-bold text-indigo-700 shadow-sm">
-            <Sparkles className="h-3.5 w-3.5" /> Built with students, for the Bridge EDU pilot
+            <Sparkles className="h-3.5 w-3.5" /> The Bridge EDU pilot program
           </span>
           <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-6xl">
-            Free peer tutoring that{" "}
-            <span className="text-[#0B1C46]">actually reaches students</span>
+            Free peer tutoring —{" "}
+            <span className="text-[#0B1C46]">reaching students globally</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-            Bridge EDU connects students in low-income and under-resourced
-            communities with trained volunteer peer tutors. AI helps tutors
-            prepare.
+            Bridge EDU connects students with trained volunteer tutors at no
+            cost to families. Sessions are structured and supervised, and
+            progress is measured from the first session onward.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <LinkButton href="/register/student" size="lg">
@@ -140,7 +140,7 @@ export default function LandingPage() {
             {[
               { k: "26%", v: "of YRDSB students live in households under $50,000" },
               { k: "$0", v: "cost for students — tutors are trained volunteers" },
-              { k: "Growth", v: "measure how far you come, from your first diagnostic onward" },
+              { k: "Growth", v: "each student's progress is measured from their first session" },
             ].map((s) => (
               <div
                 key={s.k}
@@ -156,11 +156,11 @@ export default function LandingPage() {
 
       <section id="features" className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="text-center text-3xl font-extrabold tracking-tight">
-          Everything a pilot needs, in one place
+          Everything students and tutors need, in one place
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">
-          Nine core features, designed to be beginner-friendly for students who
-          have never used a tutoring platform before.
+          From registration to progress reports — clear, simple, and safe
+          to use.
         </p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
@@ -186,7 +186,7 @@ export default function LandingPage() {
                 <ShieldCheck className="h-3.5 w-3.5" /> Safeguarding first
               </span>
               <h2 className="mt-4 text-3xl font-extrabold tracking-tight">
-                Built for kids, so safety is not optional
+                Safety, built in from the start
               </h2>
               <ul className="mt-6 space-y-4 text-sm leading-relaxed text-slate-600">
                 <li className="flex gap-3">
@@ -208,7 +208,7 @@ export default function LandingPage() {
                 <li className="flex gap-3">
                   <Heart className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                   <span>
-                    <strong className="text-slate-900">Reporting is one tap away.</strong>{" "}
+                    <strong className="text-slate-900">Reporting is always available.</strong>{" "}
                     A report button lives inside every session — students can
                     report anonymously, and every report is reviewed by a person.
                   </span>
@@ -233,10 +233,10 @@ export default function LandingPage() {
                 Our mission
               </p>
               <p className="mt-3 text-xl font-semibold leading-relaxed text-slate-800">
-                &ldquo;Bridge is not just a platform to find a tutor — it is a
-                program that builds skills, creates safe and structured academic
-                support, and connects AI support with real human connection for
-                students who have fewer opportunities.&rdquo;
+                &ldquo;Bridge EDU is a program that builds skills and provides
+                safe, structured academic support for students with fewer
+                opportunities — pairing real human tutoring with thoughtful AI
+                assistance.&rdquo;
               </p>
               <p className="mt-4 text-sm text-slate-500">
                 — the Bridge EDU team

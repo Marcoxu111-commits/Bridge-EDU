@@ -10,9 +10,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Bridge EDU — free peer tutoring that actually reaches students",
+  title: "Bridge EDU — free peer tutoring, reaching students globally",
   description:
-    "Bridge EDU connects students in under-resourced communities with trained volunteer peer tutors: diagnostics, scheduling, a supervised virtual classroom, and measurable growth.",
+    "Bridge EDU connects students with trained volunteer peer tutors at no cost: registration, diagnostics, scheduling, a supervised virtual classroom, and measurable progress.",
 };
 
 export default function RootLayout({

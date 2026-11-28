@@ -107,13 +107,12 @@ export default function SafetyPage() {
             <ShieldCheck className="h-3.5 w-3.5" /> Our safety & privacy promise
           </Badge>
           <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900">
-            Built for kids. Guarded like it.
+            Safety and privacy, by design.
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-slate-600">
-            Bridge EDU exists to help young students — which means safety,
-            privacy and adult oversight are not features, they are the
-            foundation. This page explains exactly how we protect you, in plain
-            language.
+            Bridge EDU serves young students, so safety, privacy and adult
+            oversight are foundational to how the platform works. This page
+            explains exactly how we protect you, in plain language.
           </p>
         </div>
 

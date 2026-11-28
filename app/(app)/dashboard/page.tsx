@@ -343,7 +343,7 @@ function TutorDashboard() {
     <>
       <PageHeader
         title={`Welcome back, ${me.profile.full_name.split(" ")[0]}`}
-        subtitle="Your students are counting on you — here is your week."
+        subtitle="Here is your teaching week at a glance."
       />
       <div className="space-y-6">
         {status === "pending_review" && (

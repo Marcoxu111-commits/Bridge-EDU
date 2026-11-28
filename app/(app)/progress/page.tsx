@@ -63,7 +63,7 @@ function StudentProgress() {
     <>
       <PageHeader
         title="My progress"
-        subtitle="Growth measured from your diagnostics — the whole point of Bridge EDU."
+        subtitle="Progress measured from your first diagnostic to your latest."
       />
       <div className="space-y-6">
         <div className="grid gap-4 sm:grid-cols-3">
