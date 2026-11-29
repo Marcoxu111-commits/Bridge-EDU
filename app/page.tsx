@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   CalendarCheck,
@@ -108,31 +109,24 @@ export default function LandingPage() {
 
       {/* hero with audience tabs + product panels */}
       <section className="relative overflow-hidden">
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          viewBox="0 0 1440 820"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <g className="topo-pulse" fill="none" stroke="#0B1C46" strokeLinecap="round">
-            <ellipse cx="1180" cy="60" rx="600" ry="330" strokeWidth="1.1" strokeOpacity="0.08" transform="rotate(-9 1180 60)" />
-            <ellipse cx="1190" cy="68" rx="520" ry="278" strokeWidth="1.1" strokeOpacity="0.10" transform="rotate(-7 1190 68)" />
-            <ellipse cx="1200" cy="76" rx="440" ry="228" strokeWidth="1.1" strokeOpacity="0.12" transform="rotate(-5 1200 76)" />
-            <ellipse cx="1210" cy="84" rx="362" ry="180" strokeWidth="1.1" strokeOpacity="0.14" transform="rotate(-3 1210 84)" />
-            <ellipse cx="1220" cy="92" rx="286" ry="136" strokeWidth="1.1" strokeOpacity="0.16" transform="rotate(-1 1220 92)" />
-            <ellipse cx="1230" cy="100" rx="212" ry="98" strokeWidth="1.1" strokeOpacity="0.18" transform="rotate(1 1230 100)" />
-          </g>
-          <g className="topo-pulse-alt" fill="none" stroke="#0B1C46" strokeLinecap="round">
-            <ellipse cx="120" cy="760" rx="540" ry="260" strokeWidth="1.1" strokeOpacity="0.08" transform="rotate(7 120 760)" />
-            <ellipse cx="130" cy="752" rx="452" ry="214" strokeWidth="1.1" strokeOpacity="0.10" transform="rotate(5 130 752)" />
-            <ellipse cx="140" cy="744" rx="372" ry="172" strokeWidth="1.1" strokeOpacity="0.12" transform="rotate(3 140 744)" />
-            <ellipse cx="150" cy="736" rx="296" ry="134" strokeWidth="1.1" strokeOpacity="0.14" transform="rotate(1 150 736)" />
-            <ellipse cx="160" cy="728" rx="222" ry="100" strokeWidth="1.1" strokeOpacity="0.16" transform="rotate(-1 160 728)" />
-          </g>
-        </svg>
+        {/* Translucent classroom photo (Ethiopia) behind the hero */}
+        <div aria-hidden="true" className="absolute inset-0">
+          <Image
+            src="/classroom-ethiopia.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-20"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FDFCF9]/60 via-transparent to-[#FDFCF9]" />
+        </div>
         <div className="relative">
           <AudienceHero />
         </div>
+      <p className="relative mx-auto max-w-6xl px-4 pb-6 text-right text-[11px] text-slate-400 sm:px-6">
+          Classroom photo: Christiaan Triebert, CC BY 2.0, via Wikimedia Commons
+        </p>
       </section>
 
       {/* the numbers behind the mission */}
