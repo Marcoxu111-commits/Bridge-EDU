@@ -31,8 +31,8 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#e7e4da] bg-[#FCFAF5] py-14">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <footer className="border-t border-[#e7e4da] bg-[#FCFAF5] py-10">
+      <div className="page-width">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="flex items-center gap-2">

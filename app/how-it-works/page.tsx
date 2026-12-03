@@ -56,240 +56,239 @@ const MATCH_POINTS = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="pearl-glaze min-h-screen">
+    <div className="min-h-screen">
       <SiteHeader />
+      <main>
 
-      <section className="mx-auto max-w-4xl px-4 pb-4 pt-14 text-center sm:px-6">
-        <p className="text-sm font-bold text-slate-500">How it works</p>
-        <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
-          From learning gap to measurable growth.
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-          Bridge EDU runs on five steps and one principle: technology prepares
-          and measures, while people teach, choose and decide.
-        </p>
-      </section>
+        <section className="page-width editorial-intro">
+          <p className="text-sm font-bold text-slate-500">How it works</p>
+          <h1 className="mt-3 text-[#0b1c46]">
+            From learning gap to measurable growth.
+          </h1>
+          <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-slate-600">
+            Bridge EDU runs on five steps and one principle: technology prepares
+            and measures, while people teach, choose and decide.
+          </p>
+        </section>
 
-      {/* student journey */}
-      <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-        <div className="space-y-5">
-          {STEPS.map((s, i) => (
-            <Card key={s.title}>
-              <CardBody className="flex flex-col gap-4 sm:flex-row">
-                <div className="flex items-start gap-4 sm:w-64 sm:shrink-0">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B1C46] text-sm font-extrabold text-white">
-                    {i + 1}
-                  </span>
-                  <span className="mt-2 hidden h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 sm:flex">
-                    <s.icon className="h-5 w-5" />
-                  </span>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-slate-900">{s.title}</h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{s.text}</p>
-                </div>
-              </CardBody>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* matching engine */}
-      <section id="matching" className="border-y border-[#e7e4da] bg-white py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef2fd] px-3 py-1 text-xs font-bold text-[#2645a6]">
-                <Shuffle className="h-3.5 w-3.5" /> The matching engine
-              </span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
-                Fair by design, not first-come-first-served.
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                Tutoring capacity is scarce, so Bridge EDU does not hand it to
-                whoever clicks fastest. Each matching run weighs academic need,
-                checks real availability, and selects randomly among equally
-                qualified tutors.
-              </p>
-              <ul className="mt-6 space-y-3">
-                {MATCH_POINTS.map((p) => (
-                  <li key={p} className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                    <span className="text-sm leading-relaxed text-slate-700">{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Card>
-              <CardBody>
-                <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
-                  Worked example
-                </p>
-                <div className="mt-4 space-y-3 text-sm text-slate-600">
-                  <p>
-                    <strong className="text-slate-900">Amina</strong> needs
-                    English, reads below level, and lives in a region with a
-                    high funding need — her request is ranked with extra
-                    urgency.
-                  </p>
-                  <p>
-                    Two approved tutors teach English, speak a language she
-                    uses, and are free Tuesday afternoon. Both are qualified.
-                  </p>
-                  <p>
-                    The engine draws randomly between them, books the session
-                    inside the tutor&apos;s published window, and notifies the
-                    tutor — with the lesson-planning assistant ready before the
-                    session starts.
-                  </p>
-                </div>
-              </CardBody>
-            </Card>
+        {/* student journey */}
+        <section className="page-width py-10">
+          <div className="grid gap-4 md:grid-cols-2">
+            {STEPS.map((s, i) => (
+              <Card key={s.title}>
+                <CardBody className="flex items-start gap-4">
+                  <div className="shrink-0">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B1C46] text-sm font-extrabold text-white">
+                      {i + 1}
+                    </span>
+                  </div>
+                  <div>
+                    <h2 className="text-lg font-bold text-slate-900">{s.title}</h2>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{s.text}</p>
+                  </div>
+                </CardBody>
+              </Card>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* the AI's role */}
-      <section id="ai" className="py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef2fd] px-3 py-1 text-xs font-bold text-[#2645a6]">
-              <Sparkles className="h-3.5 w-3.5" /> Where AI helps
-            </span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
-              Before, during and after every session
-            </h2>
-          </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            <Card>
-              <CardBody>
-                <Badge tone="sky">Before</Badge>
-                <h3 className="mt-3 font-bold text-slate-900">Preparation</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  The AI drafts an editable lesson plan — objective, warm-up,
-                  worked examples, practice and check-for-understanding
-                  questions — tuned to the topic and grade. Tutors adapt it;
-                  students benefit from consistent structure.
+        {/* matching engine */}
+        <section id="matching" className="border-y border-[#e7e4da] bg-white py-10">
+          <div className="page-width">
+            <div className="grid items-center gap-10 lg:grid-cols-2">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef2fd] px-3 py-1 text-xs font-bold text-[#2645a6]">
+                  <Shuffle className="h-3.5 w-3.5" /> The matching engine
+                </span>
+                <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
+                  Fair by design, not first-come-first-served.
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                  Tutoring capacity is scarce, so Bridge EDU does not hand it to
+                  whoever clicks fastest. Each matching run weighs academic need,
+                  checks real availability, and selects randomly among equally
+                  qualified tutors.
                 </p>
-              </CardBody>
-            </Card>
-            <Card>
-              <CardBody>
-                <Badge tone="sky">During</Badge>
-                <h3 className="mt-3 font-bold text-slate-900">Teaching assistant</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  In the background, the AI can suggest explanations, generate
-                  visuals and flag technical mistakes for the tutor — quietly,
-                  and never instead of the human relationship at the center of
-                  the session.
-                </p>
-              </CardBody>
-            </Card>
-            <Card>
-              <CardBody>
-                <Badge tone="sky">After</Badge>
-                <h3 className="mt-3 font-bold text-slate-900">Follow-up</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  A short skill check measures what landed. The AI compiles a
-                  printable study pack — fill-in notes, flashcards, practice —
-                  and suggests the next step for both student and tutor.
-                </p>
-              </CardBody>
-            </Card>
-          </div>
-          <div className="mt-8 rounded-2xl border border-[#e7e4da] bg-white px-6 py-5 text-sm leading-relaxed text-slate-600">
-            <strong className="text-slate-900">What AI never does:</strong> it
-            never approves or suspends tutors, never reviews safeguarding
-            reports, never writes to a student without a human in the loop, and
-            never sees more lesson context than it needs. Keys and AI calls stay
-            on the server, and every eligibility or discipline decision is made
-            by a person.
-          </div>
-        </div>
-      </section>
-
-      {/* offline */}
-      <section id="offline" className="border-y border-[#e7e4da] bg-white py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
-                <WifiOff className="h-3.5 w-3.5" /> Low-data by design
-              </span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
-                Tutoring that survives a bad connection.
-              </h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600">
-                Many of the students Bridge EDU serves do not have reliable
-                internet. So the platform is built around it: resources carry
-                low-data badges and size estimates, diagnostics are short
-                multiple-choice forms that grade instantly, and every session
-                can produce a printable, downloadable study pack that works
-                completely offline.
-              </p>
-            </div>
-            <Card>
-              <CardBody>
-                <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
-                  Inside a study pack
-                </p>
-                <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
-                  <li className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                    A one-paragraph summary of the session
-                  </li>
-                  <li className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                    Fill-in-the-blank notes for active recall
-                  </li>
-                  <li className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                    Flashcards — front and back, printable
-                  </li>
-                  <li className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                    Practice questions and next steps
-                  </li>
+                <ul className="mt-6 space-y-3">
+                  {MATCH_POINTS.map((p) => (
+                    <li key={p} className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                      <span className="text-sm leading-relaxed text-slate-700">{p}</span>
+                    </li>
+                  ))}
                 </ul>
-                <MonitorPlay className="mt-6 h-8 w-8 text-slate-200" />
-              </CardBody>
-            </Card>
+              </div>
+              <Card>
+                <CardBody>
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                    Worked example
+                  </p>
+                  <div className="mt-4 space-y-3 text-sm text-slate-600">
+                    <p>
+                      <strong className="text-slate-900">Amina</strong> needs
+                      English, reads below level, and lives in a region with a
+                      high funding need — her request is ranked with extra
+                      urgency.
+                    </p>
+                    <p>
+                      Two approved tutors teach English, speak a language she
+                      uses, and are free Tuesday afternoon. Both are qualified.
+                    </p>
+                    <p>
+                      The engine draws randomly between them, books the session
+                      inside the tutor&apos;s published window, and notifies the
+                      tutor — with the lesson-planning assistant ready before the
+                      session starts.
+                    </p>
+                  </div>
+                </CardBody>
+              </Card>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <section className="py-16">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
-            Ready to start?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-slate-600">
-            Registration takes a few minutes, and the first diagnostic tells us
-            everything we need to help.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <LinkButton href="/register/student" size="lg">
-              Register as a student <ArrowRight className="h-4 w-4" />
-            </LinkButton>
-            <LinkButton href="/register/tutor" variant="outline" size="lg">
-              Volunteer as a tutor
-            </LinkButton>
+        {/* the AI's role */}
+        <section id="ai" className="py-10">
+          <div className="page-width">
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef2fd] px-3 py-1 text-xs font-bold text-[#2645a6]">
+                <Sparkles className="h-3.5 w-3.5" /> Where AI helps
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
+                Before, during and after every session
+              </h2>
+            </div>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              <Card>
+                <CardBody>
+                  <Badge tone="sky">Before</Badge>
+                  <h3 className="mt-3 font-bold text-slate-900">Preparation</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    The AI drafts an editable lesson plan — objective, warm-up,
+                    worked examples, practice and check-for-understanding
+                    questions — tuned to the topic and grade. Tutors adapt it;
+                    students benefit from consistent structure.
+                  </p>
+                </CardBody>
+              </Card>
+              <Card>
+                <CardBody>
+                  <Badge tone="sky">During</Badge>
+                  <h3 className="mt-3 font-bold text-slate-900">Teaching assistant</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    In the background, the AI can suggest explanations, generate
+                    visuals and flag technical mistakes for the tutor — quietly,
+                    and never instead of the human relationship at the center of
+                    the session.
+                  </p>
+                </CardBody>
+              </Card>
+              <Card>
+                <CardBody>
+                  <Badge tone="sky">After</Badge>
+                  <h3 className="mt-3 font-bold text-slate-900">Follow-up</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    A short skill check measures what landed. The AI compiles a
+                    printable study pack — fill-in notes, flashcards, practice —
+                    and suggests the next step for both student and tutor.
+                  </p>
+                </CardBody>
+              </Card>
+            </div>
+            <div className="mt-8 rounded-2xl border border-[#e7e4da] bg-white px-6 py-5 text-sm leading-relaxed text-slate-600">
+              <strong className="text-slate-900">What AI never does:</strong> it
+              never approves or suspends tutors, never reviews safeguarding
+              reports, never writes to a student without a human in the loop, and
+              never sees more lesson context than it needs. Keys and AI calls stay
+              on the server, and every eligibility or discipline decision is made
+              by a person.
+            </div>
           </div>
-          <p className="mt-5 text-xs text-slate-400">
-            Questions first?{" "}
-            <Link href="/for-families" className="font-semibold text-[#0B1C46] hover:underline">
-              Read the family guide
-            </Link>{" "}
-            or{" "}
-            <Link href="/for-tutors" className="font-semibold text-[#0B1C46] hover:underline">
-              the tutor program
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
+        </section>
 
+        {/* offline */}
+        <section id="offline" className="border-y border-[#e7e4da] bg-white py-10">
+          <div className="page-width">
+            <div className="grid items-center gap-10 lg:grid-cols-2">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
+                  <WifiOff className="h-3.5 w-3.5" /> Low-data by design
+                </span>
+                <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
+                  Tutoring that survives a bad connection.
+                </h2>
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600">
+                  Many of the students Bridge EDU serves do not have reliable
+                  internet. So the platform is built around it: resources carry
+                  low-data badges and size estimates, diagnostics are short
+                  multiple-choice forms that grade instantly, and every session
+                  can produce a printable, downloadable study pack that works
+                  completely offline.
+                </p>
+              </div>
+              <Card>
+                <CardBody>
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                    Inside a study pack
+                  </p>
+                  <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                      A one-paragraph summary of the session
+                    </li>
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                      Fill-in-the-blank notes for active recall
+                    </li>
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                      Flashcards — front and back, printable
+                    </li>
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                      Practice questions and next steps
+                    </li>
+                  </ul>
+                  <MonitorPlay className="mt-6 h-8 w-8 text-slate-200" />
+                </CardBody>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="py-10">
+          <div className="page-width text-center">
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+              Ready to start?
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-slate-600">
+              Registration takes a few minutes, and the first diagnostic tells us
+              everything we need to help.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <LinkButton href="/register/student" size="lg">
+                Register as a student <ArrowRight className="h-4 w-4" />
+              </LinkButton>
+              <LinkButton href="/register/tutor" variant="outline" size="lg">
+                Volunteer as a tutor
+              </LinkButton>
+            </div>
+            <p className="mt-5 text-xs text-slate-400">
+              Questions first?{" "}
+              <Link href="/for-families" className="font-semibold text-[#0B1C46] hover:underline">
+                Read the family guide
+              </Link>{" "}
+              or{" "}
+              <Link href="/for-tutors" className="font-semibold text-[#0B1C46] hover:underline">
+                the tutor program
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+
+      </main>
       <SiteFooter />
     </div>
   );

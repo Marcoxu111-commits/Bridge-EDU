@@ -245,7 +245,7 @@ function DiagnosticRunner({
   }
 
   return (
-    <Card className="mx-auto max-w-2xl">
+    <Card className="max-w-4xl">
       <CardHeader
         title={`${SUBJECT_LABELS[subject]} diagnostic`}
         subtitle={`Question ${idx + 1} of ${items.length}`}
@@ -258,13 +258,13 @@ function DiagnosticRunner({
         <p className="text-lg font-bold leading-relaxed text-slate-900">
           {item.question}
         </p>
-        <div className="mt-5 space-y-2.5">
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {item.choices.map((choice, i) => (
             <button
               key={i}
               onClick={() => pick(i)}
               className={cn(
-                "flex w-full items-center gap-3 rounded-xl border-2 px-4 py-3.5 text-left text-sm font-semibold transition-colors",
+                "flex w-full items-center gap-3 rounded-sm border px-4 py-3.5 text-left text-sm font-semibold transition-colors",
                 answers[idx] === i
                   ? "border-indigo-500 bg-indigo-50 text-indigo-800"
                   : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300",
@@ -330,7 +330,7 @@ function ResultSummary({
   const correctCount = items.correct.filter(Boolean).length;
   const total = items.correct.length;
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <div className="max-w-4xl space-y-5">
       <Card className="text-center">
         <CardBody>
           <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">

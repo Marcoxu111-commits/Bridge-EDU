@@ -65,7 +65,6 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   }
 
   const role = me.profile.role;
-  const isPeerDashboard = pathname === "/dashboard" && role !== "admin";
   const items = NAV.filter((n) => n.roles.includes(role));
   const sidebar = (
     <div className="flex h-full flex-col">
@@ -100,7 +99,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               aria-current={active ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors",
+                "flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-semibold transition-colors",
                 active
                   ? "bg-indigo-50 text-indigo-700"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
@@ -116,14 +115,14 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         <Link
           href="/safety"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100"
+          className="flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100"
         >
           <ShieldCheck className="h-[18px] w-[18px]" />
           Safety & privacy
         </Link>
         <button
           onClick={() => signOut()}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100"
+          className="flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100"
         >
           <LogOut className="h-[18px] w-[18px]" />
           Sign out
@@ -133,7 +132,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className={cn("flex min-h-screen bg-slate-50", isPeerDashboard && "peer-dashboard-shell")}>
+    <div className="app-shell flex min-h-screen">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-slate-200 bg-white lg:block">
         {sidebar}
       </aside>
@@ -166,7 +165,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             className="h-8 w-8"
           />
         </header>
-        <main className="w-full flex-1 px-4 py-6 sm:px-7 sm:py-8 lg:px-10">
+        <main className="page-width min-w-0 flex-1 py-6 sm:py-8">
           {children}
         </main>
       </div>

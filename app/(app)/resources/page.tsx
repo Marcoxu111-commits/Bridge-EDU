@@ -138,7 +138,7 @@ export default function ResourcesPage() {
               <button
                 key={r.id}
                 onClick={() => setClickedId(r.id)}
-                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition-shadow hover:shadow-md"
+                className="flex flex-col rounded-sm border border-[#dedbd3] bg-white p-5 text-left transition-colors hover:border-[#4169e1]"
               >
                 <div className="flex items-start justify-between">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">

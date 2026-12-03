@@ -162,7 +162,7 @@ function QueueCard({
   };
   return (
     <Link href={href}>
-      <Card className={`${tones[tone]} h-full transition-shadow hover:shadow-md`}>
+      <Card className={`${tones[tone]} h-full transition-colors hover:border-[#4169e1]`}>
         <CardBody>
           <div className="flex items-center justify-between">
             <span className="text-slate-600">{icon}</span>

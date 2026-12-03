@@ -1,15 +1,15 @@
-import Link from "next/link";
+import { SiteHeader } from "@/components/landing/site-header";
+import { SiteFooter } from "@/components/landing/site-footer";
 import {
   BookLock,
   Eye,
   FileCheck,
   Heart,
   MessageSquareWarning,
-  ShieldCheck,
   UserCheck,
   Users,
 } from "lucide-react";
-import { LinkButton, Card, CardBody, Badge } from "@/components/ui/core";
+import { LinkButton, Card, CardBody } from "@/components/ui/core";
 
 export const metadata = {
   title: "Safety & privacy — Bridge EDU",
@@ -81,39 +81,19 @@ const SECTIONS = [
 
 export default function SafetyPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <header className="border-b border-slate-100">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 font-extrabold text-white">
-              B
-            </span>
-            <span className="text-lg font-extrabold tracking-tight">Bridge EDU</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <LinkButton href="/report" variant="danger" size="sm">
-              Report a concern
-            </LinkButton>
-            <LinkButton href="/login" variant="outline" size="sm">
-              Sign in
-            </LinkButton>
-          </div>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-5xl px-4 py-12">
-        <div className="mb-10 text-center">
-          <Badge tone="green">
-            <ShieldCheck className="h-3.5 w-3.5" /> Our safety & privacy promise
-          </Badge>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900">
-            Safety and privacy, by design.
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-slate-600">
+    <div className="min-h-screen">
+      <SiteHeader />
+      <main className="page-width pb-10">
+        <div className="editorial-intro mb-7">
+          <h1>Safety and privacy</h1>
+          <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-slate-600">
             Bridge EDU serves young students, so safety, privacy and adult
             oversight are foundational to how the platform works. This page
             explains exactly how we protect you, in plain language.
           </p>
+          <LinkButton className="mt-5" href="/report" variant="danger">
+            Report a concern
+          </LinkButton>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -156,7 +136,8 @@ export default function SafetyPage() {
             </LinkButton>
           </CardBody>
         </Card>
-      </div>
+      </main>
+      <SiteFooter />
     </div>
   );
 }

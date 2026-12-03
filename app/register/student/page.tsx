@@ -1,5 +1,6 @@
 "use client";
 
+import { FormPage } from "@/components/landing/form-page";
 import Link from "next/link";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -139,331 +140,322 @@ export default function StudentRegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-indigo-50 via-white to-white px-4 py-10">
-      <div className="mx-auto max-w-2xl">
-        <Link href="/" className="mb-8 flex items-center justify-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 font-extrabold text-white">
-            B
+    <FormPage title="Register as a student" intro="Create an account to get free help in math or English from a volunteer peer tutor.">
+      <div className="mb-6">
+        <div className="mb-2 flex items-center justify-between text-xs font-bold text-slate-500">
+          <span>
+            Step {Math.min(step + 1, 4)} of 4 · {STEPS[step]}
           </span>
-          <span className="text-xl font-extrabold tracking-tight">Bridge EDU</span>
-        </Link>
-
-        <div className="mb-6">
-          <div className="mb-2 flex items-center justify-between text-xs font-bold text-slate-500">
-            <span>
-              Step {Math.min(step + 1, 4)} of 4 · {STEPS[step]}
-            </span>
-            <Badge tone="indigo">
-              <GraduationCap className="h-3 w-3" /> Student registration
-            </Badge>
-          </div>
-          <Progress value={(step / 4) * 100} />
+          <Badge tone="indigo">
+            <GraduationCap className="h-3 w-3" /> Student registration
+          </Badge>
         </div>
+        <Progress value={(step / 4) * 100} />
+      </div>
 
-        <Card>
-          <CardBody className="space-y-5">
-            {error && <Alert tone="danger">{error}</Alert>}
+      <Card>
+        <CardBody className="space-y-5">
+          {error && <Alert tone="danger">{error}</Alert>}
 
-            {step === 0 && (
-              <>
-                <StepIntro
-                  icon={<User className="h-5 w-5" />}
-                  title="First, a little about you"
-                  text="This creates your account. We collect the minimum we need — you can read exactly what we store on our safety page."
+          {step === 0 && (
+            <>
+              <StepIntro
+                icon={<User className="h-5 w-5" />}
+                title="First, a little about you"
+                text="This creates your account. We collect the minimum we need — you can read exactly what we store on our safety page."
+              />
+              <Field label="Full name" required>
+                <Input
+                  value={form.full_name}
+                  onChange={(e) => setForm({ ...form, full_name: e.target.value })}
+                  placeholder="Your first and last name"
                 />
-                <Field label="Full name" required>
-                  <Input
-                    value={form.full_name}
-                    onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                    placeholder="Your first and last name"
-                  />
-                </Field>
-                <Field label="Email" required hint="Used to sign in. We never share it.">
-                  <Input
-                    type="email"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="you@example.org"
-                  />
-                </Field>
-                <Field label="Password" required hint="At least 8 characters.">
-                  <Input
-                    type="password"
-                    value={form.password}
-                    onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  />
-                </Field>
-                <Field label="Phone (optional)" hint="Only so a coordinator can remind you about sessions.">
-                  <Input
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="+1 …"
-                  />
-                </Field>
-              </>
-            )}
-
-            {step === 1 && (
-              <>
-                <StepIntro
-                  icon={<GraduationCap className="h-5 w-5" />}
-                  title="Your school details"
-                  text="This helps us match you with tutors who know your curriculum."
+              </Field>
+              <Field label="Email" required hint="Used to sign in. We never share it.">
+                <Input
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="you@example.org"
                 />
-                <Field label="Grade level" required>
+              </Field>
+              <Field label="Password" required hint="At least 8 characters.">
+                <Input
+                  type="password"
+                  value={form.password}
+                  onChange={(e) => setForm({ ...form, password: e.target.value })}
+                />
+              </Field>
+              <Field label="Phone (optional)" hint="Only so a coordinator can remind you about sessions.">
+                <Input
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  placeholder="+1 …"
+                />
+              </Field>
+            </>
+          )}
+
+          {step === 1 && (
+            <>
+              <StepIntro
+                icon={<GraduationCap className="h-5 w-5" />}
+                title="Your school details"
+                text="This helps us match you with tutors who know your curriculum."
+              />
+              <Field label="Grade level" required>
+                <Select
+                  value={form.grade_level}
+                  onChange={(e) => setForm({ ...form, grade_level: Number(e.target.value) })}
+                >
+                  {Array.from({ length: 12 }, (_, i) => i + 1).map((g) => (
+                    <option key={g} value={g}>
+                      Grade {g}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <Field label="School name">
+                <Input
+                  value={form.school}
+                  onChange={(e) => setForm({ ...form, school: e.target.value })}
+                  placeholder="e.g. Richmond Green S.S."
+                />
+              </Field>
+              <div className="grid grid-cols-2 gap-4">
+                <Field label="School board">
                   <Select
-                    value={form.grade_level}
-                    onChange={(e) => setForm({ ...form, grade_level: Number(e.target.value) })}
+                    value={form.school_board}
+                    onChange={(e) => setForm({ ...form, school_board: e.target.value })}
                   >
-                    {Array.from({ length: 12 }, (_, i) => i + 1).map((g) => (
-                      <option key={g} value={g}>
-                        Grade {g}
-                      </option>
+                    {BOARDS.map((b) => (
+                      <option key={b}>{b}</option>
                     ))}
                   </Select>
                 </Field>
-                <Field label="School name">
+                <Field label="Region / program">
+                  <Select
+                    value={form.region}
+                    onChange={(e) => setForm({ ...form, region: e.target.value })}
+                  >
+                    {REGIONS.map((r) => (
+                      <option key={r}>{r}</option>
+                    ))}
+                  </Select>
+                </Field>
+              </div>
+            </>
+          )}
+
+          {step === 2 && (
+            <>
+              <StepIntro
+                icon={<ClipboardList className="h-5 w-5" />}
+                title="What do you need help with?"
+                text="Be honest — this is how we find the right tutor for the right gaps."
+              />
+              <Field label="Subjects you need help with" required>
+                <div className="flex flex-wrap gap-2">
+                  {SUBJECTS.map((s) => (
+                    <ChipToggle
+                      key={s}
+                      active={form.subjects_needed.includes(s)}
+                      onClick={() =>
+                        setForm({
+                          ...form,
+                          subjects_needed: toggleIn(form.subjects_needed, s),
+                        })
+                      }
+                    >
+                      {s}
+                    </ChipToggle>
+                  ))}
+                </div>
+              </Field>
+              <Field label="Languages you speak" required>
+                <div className="flex flex-wrap gap-2">
+                  {LANGUAGES.map((l) => (
+                    <ChipToggle
+                      key={l}
+                      active={form.languages.includes(l)}
+                      onClick={() =>
+                        setForm({ ...form, languages: toggleIn(form.languages, l) })
+                      }
+                    >
+                      {l}
+                    </ChipToggle>
+                  ))}
+                </div>
+              </Field>
+              <Field label="How much time would you like each week?">
+                <Toggle
+                  options={[
+                    { value: "30", label: "30 min" },
+                    { value: "60", label: "1 hour" },
+                    { value: "90", label: "1.5 hours" },
+                    { value: "120", label: "2 hours" },
+                  ]}
+                  value={String(form.weekly_minutes_target)}
+                  onChange={(v) => setForm({ ...form, weekly_minutes_target: Number(v) })}
+                />
+              </Field>
+              <Field
+                label="Your internet connection"
+                hint="We use this to pick low-data resources and formats that work for you."
+              >
+                <Toggle
+                  options={[
+                    { value: "good", label: "Reliable" },
+                    { value: "limited", label: "Sometimes slow" },
+                    { value: "low_data", label: "Very limited" },
+                  ]}
+                  value={form.connection_quality}
+                  onChange={(v) =>
+                    setForm({
+                      ...form,
+                      connection_quality: v as "good" | "limited" | "low_data",
+                    })
+                  }
+                />
+              </Field>
+              <Field
+                label="Anything your tutor should know? (optional)"
+                hint="For example: 'I get nervous reading out loud' or 'I mix up fractions'."
+              >
+                <Textarea
+                  rows={3}
+                  value={form.learning_needs}
+                  onChange={(e) => setForm({ ...form, learning_needs: e.target.value })}
+                />
+              </Field>
+            </>
+          )}
+
+          {step === 3 && (
+            <>
+              <StepIntro
+                icon={<ShieldCheck className="h-5 w-5" />}
+                title="Guardian & consent"
+                text="Because many Bridge EDU students are minors, a parent or guardian is informed and consent is recorded. This step is required."
+              />
+              <p className="text-sm font-semibold text-slate-700">
+                {form.grade_level >= 9
+                  ? "If you are under 16, please fill this in with your guardian. Students 16+ may consent themselves."
+                  : "A parent or guardian must complete this part with you."}
+              </p>
+              <div className="grid gap-4 sm:grid-cols-3">
+                <Field label="Guardian name">
                   <Input
-                    value={form.school}
-                    onChange={(e) => setForm({ ...form, school: e.target.value })}
-                    placeholder="e.g. Richmond Green S.S."
+                    value={form.guardian_name}
+                    onChange={(e) => setForm({ ...form, guardian_name: e.target.value })}
                   />
                 </Field>
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label="School board">
-                    <Select
-                      value={form.school_board}
-                      onChange={(e) => setForm({ ...form, school_board: e.target.value })}
-                    >
-                      {BOARDS.map((b) => (
-                        <option key={b}>{b}</option>
-                      ))}
-                    </Select>
-                  </Field>
-                  <Field label="Region / program">
-                    <Select
-                      value={form.region}
-                      onChange={(e) => setForm({ ...form, region: e.target.value })}
-                    >
-                      {REGIONS.map((r) => (
-                        <option key={r}>{r}</option>
-                      ))}
-                    </Select>
-                  </Field>
-                </div>
-              </>
-            )}
-
-            {step === 2 && (
-              <>
-                <StepIntro
-                  icon={<ClipboardList className="h-5 w-5" />}
-                  title="What do you need help with?"
-                  text="Be honest — this is how we find the right tutor for the right gaps."
-                />
-                <Field label="Subjects you need help with" required>
-                  <div className="flex flex-wrap gap-2">
-                    {SUBJECTS.map((s) => (
-                      <ChipToggle
-                        key={s}
-                        active={form.subjects_needed.includes(s)}
-                        onClick={() =>
-                          setForm({
-                            ...form,
-                            subjects_needed: toggleIn(form.subjects_needed, s),
-                          })
-                        }
-                      >
-                        {s}
-                      </ChipToggle>
-                    ))}
-                  </div>
-                </Field>
-                <Field label="Languages you speak" required>
-                  <div className="flex flex-wrap gap-2">
-                    {LANGUAGES.map((l) => (
-                      <ChipToggle
-                        key={l}
-                        active={form.languages.includes(l)}
-                        onClick={() =>
-                          setForm({ ...form, languages: toggleIn(form.languages, l) })
-                        }
-                      >
-                        {l}
-                      </ChipToggle>
-                    ))}
-                  </div>
-                </Field>
-                <Field label="How much time would you like each week?">
-                  <Toggle
-                    options={[
-                      { value: "30", label: "30 min" },
-                      { value: "60", label: "1 hour" },
-                      { value: "90", label: "1.5 hours" },
-                      { value: "120", label: "2 hours" },
-                    ]}
-                    value={String(form.weekly_minutes_target)}
-                    onChange={(v) => setForm({ ...form, weekly_minutes_target: Number(v) })}
+                <Field label="Guardian email">
+                  <Input
+                    type="email"
+                    value={form.guardian_email}
+                    onChange={(e) => setForm({ ...form, guardian_email: e.target.value })}
                   />
                 </Field>
-                <Field
-                  label="Your internet connection"
-                  hint="We use this to pick low-data resources and formats that work for you."
-                >
-                  <Toggle
-                    options={[
-                      { value: "good", label: "Reliable" },
-                      { value: "limited", label: "Sometimes slow" },
-                      { value: "low_data", label: "Very limited" },
-                    ]}
-                    value={form.connection_quality}
-                    onChange={(v) =>
-                      setForm({
-                        ...form,
-                        connection_quality: v as "good" | "limited" | "low_data",
-                      })
-                    }
+                <Field label="Guardian phone">
+                  <Input
+                    value={form.guardian_phone}
+                    onChange={(e) => setForm({ ...form, guardian_phone: e.target.value })}
                   />
                 </Field>
-                <Field
-                  label="Anything your tutor should know? (optional)"
-                  hint="For example: 'I get nervous reading out loud' or 'I mix up fractions'."
-                >
-                  <Textarea
-                    rows={3}
-                    value={form.learning_needs}
-                    onChange={(e) => setForm({ ...form, learning_needs: e.target.value })}
-                  />
-                </Field>
-              </>
-            )}
-
-            {step === 3 && (
-              <>
-                <StepIntro
-                  icon={<ShieldCheck className="h-5 w-5" />}
-                  title="Guardian & consent"
-                  text="Because many Bridge EDU students are minors, a parent or guardian is informed and consent is recorded. This step is required."
-                />
-                <p className="text-sm font-semibold text-slate-700">
-                  {form.grade_level >= 9
-                    ? "If you are under 16, please fill this in with your guardian. Students 16+ may consent themselves."
-                    : "A parent or guardian must complete this part with you."}
-                </p>
-                <div className="grid gap-4 sm:grid-cols-3">
-                  <Field label="Guardian name">
-                    <Input
-                      value={form.guardian_name}
-                      onChange={(e) => setForm({ ...form, guardian_name: e.target.value })}
-                    />
-                  </Field>
-                  <Field label="Guardian email">
-                    <Input
-                      type="email"
-                      value={form.guardian_email}
-                      onChange={(e) => setForm({ ...form, guardian_email: e.target.value })}
-                    />
-                  </Field>
-                  <Field label="Guardian phone">
-                    <Input
-                      value={form.guardian_phone}
-                      onChange={(e) => setForm({ ...form, guardian_phone: e.target.value })}
-                    />
-                  </Field>
-                </div>
-                <div className="space-y-2.5">
-                  <Checkbox
-                    label="Participation consent"
-                    description="I agree to take part in Bridge EDU tutoring sessions and to follow the code of conduct."
-                    checked={form.consent_participate}
-                    onChange={(v) => setForm({ ...form, consent_participate: v })}
-                  />
-                  <Checkbox
-                    label="Data & privacy consent"
-                    description="I understand Bridge EDU stores my academic info, session attendance and diagnostics to run tutoring, and that I can ask for my data to be deleted at any time."
-                    checked={form.consent_data}
-                    onChange={(v) => setForm({ ...form, consent_data: v })}
-                  />
-                  <Checkbox
-                    label="Safeguarding acknowledgment"
-                    description="I know how to report a concern: every session has a report button, and reports are reviewed by a human adult."
-                    checked={form.consent_safeguarding}
-                    onChange={(v) => setForm({ ...form, consent_safeguarding: v })}
-                  />
-                  <Checkbox
-                    label="Recording consent (optional)"
-                    description="Some sessions may be recorded for review by supervisors. I can opt out and still take part."
-                    checked={form.consent_recording}
-                    onChange={(v) => setForm({ ...form, consent_recording: v })}
-                  />
-                </div>
-                <Link href="/safety" className="text-xs font-bold text-indigo-600 hover:underline">
-                  Read the full safety & privacy promise →
-                </Link>
-              </>
-            )}
-
-            {step === 4 && (
-              <div className="py-6 text-center">
-                <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                  <CheckCircle2 className="h-8 w-8" />
-                </span>
-                <h2 className="mt-4 text-2xl font-extrabold text-slate-900">
-                  You&apos;re registered
-                </h2>
-                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
-                  Next: take a short math or English diagnostic. It tells your
-                  future tutor exactly what to help with — and it is how you will
-                  see your growth over time.
-                </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <LinkButton href="/assessment">
-                    <ClipboardList className="h-4 w-4" /> Take my first diagnostic
-                  </LinkButton>
-                  <LinkButton href="/dashboard" variant="outline">
-                    Go to dashboard
-                  </LinkButton>
-                </div>
               </div>
-            )}
+              <div className="space-y-2.5">
+                <Checkbox
+                  label="Participation consent"
+                  description="I agree to take part in Bridge EDU tutoring sessions and to follow the code of conduct."
+                  checked={form.consent_participate}
+                  onChange={(v) => setForm({ ...form, consent_participate: v })}
+                />
+                <Checkbox
+                  label="Data & privacy consent"
+                  description="I understand Bridge EDU stores my academic info, session attendance and diagnostics to run tutoring, and that I can ask for my data to be deleted at any time."
+                  checked={form.consent_data}
+                  onChange={(v) => setForm({ ...form, consent_data: v })}
+                />
+                <Checkbox
+                  label="Safeguarding acknowledgment"
+                  description="I know how to report a concern: every session has a report button, and reports are reviewed by a human adult."
+                  checked={form.consent_safeguarding}
+                  onChange={(v) => setForm({ ...form, consent_safeguarding: v })}
+                />
+                <Checkbox
+                  label="Recording consent (optional)"
+                  description="Some sessions may be recorded for review by supervisors. I can opt out and still take part."
+                  checked={form.consent_recording}
+                  onChange={(v) => setForm({ ...form, consent_recording: v })}
+                />
+              </div>
+              <Link href="/safety" className="text-xs font-bold text-indigo-600 hover:underline">
+                Read the full safety & privacy promise →
+              </Link>
+            </>
+          )}
 
-            {step < 4 && (
-              <div className="flex items-center justify-between border-t border-slate-100 pt-4">
-                <Button
-                  variant="ghost"
-                  onClick={() => setStep((s) => Math.max(0, s - 1))}
-                  disabled={step === 0}
-                >
-                  <ArrowLeft className="h-4 w-4" /> Back
+          {step === 4 && (
+            <div className="py-6 text-center">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <CheckCircle2 className="h-8 w-8" />
+              </span>
+              <h2 className="mt-4 text-2xl font-extrabold text-slate-900">
+                You&apos;re registered
+              </h2>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
+                Next: take a short math or English diagnostic. It tells your
+                future tutor exactly what to help with — and it is how you will
+                see your growth over time.
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <LinkButton href="/assessment">
+                  <ClipboardList className="h-4 w-4" /> Take my first diagnostic
+                </LinkButton>
+                <LinkButton href="/dashboard" variant="outline">
+                  Go to dashboard
+                </LinkButton>
+              </div>
+            </div>
+          )}
+
+          {step < 4 && (
+            <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+              <Button
+                variant="ghost"
+                onClick={() => setStep((s) => Math.max(0, s - 1))}
+                disabled={step === 0}
+              >
+                <ArrowLeft className="h-4 w-4" /> Back
+              </Button>
+              {step < 3 ? (
+                <Button disabled={!canNext} onClick={() => setStep((s) => s + 1)}>
+                  Continue <ArrowRight className="h-4 w-4" />
                 </Button>
-                {step < 3 ? (
-                  <Button disabled={!canNext} onClick={() => setStep((s) => s + 1)}>
-                    Continue <ArrowRight className="h-4 w-4" />
-                  </Button>
-                ) : (
-                  <Button disabled={!canNext} loading={busy} onClick={submit}>
-                    Create my account
-                  </Button>
-                )}
-              </div>
-            )}
-          </CardBody>
-        </Card>
+              ) : (
+                <Button disabled={!canNext} loading={busy} onClick={submit}>
+                  Create my account
+                </Button>
+              )}
+            </div>
+          )}
+        </CardBody>
+      </Card>
 
-        <p className="mt-4 text-center text-xs text-slate-500">
-          Already have an account?{" "}
-          <Link href="/login" className="font-bold text-indigo-600 hover:underline">
-            Sign in
-          </Link>
-        </p>
-      </div>
-    </div>
+      <p className="mt-4 text-center text-xs text-slate-500">
+        Already have an account?{" "}
+        <Link href="/login" className="font-bold text-indigo-600 hover:underline">
+          Sign in
+        </Link>
+      </p>
+    </FormPage>
   );
 }
 
 function Centered({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+    <div className="flex min-h-screen items-center justify-center px-4">
       {children}
     </div>
   );
@@ -479,8 +471,8 @@ function StepIntro({
   text: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-indigo-50/70 p-4">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-indigo-600 shadow-sm">
+    <div className="flex items-start gap-3 rounded-sm bg-indigo-50/70 p-4">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-indigo-600">
         {icon}
       </span>
       <div>

@@ -8,7 +8,7 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary:
-    "bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:ring-indigo-500 shadow-sm",
+    "bg-[#4169e1] text-white hover:bg-[#3057c9] focus-visible:ring-[#4169e1]",
   secondary:
     "bg-indigo-50 text-indigo-700 hover:bg-indigo-100 focus-visible:ring-indigo-300",
   outline:
@@ -39,7 +39,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center rounded-xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex items-center justify-center rounded-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
         buttonVariants[variant],
         buttonSizes[size],
         className,
@@ -70,7 +70,7 @@ export function LinkButton({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center justify-center rounded-xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+        "inline-flex items-center justify-center rounded-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
         buttonVariants[variant],
         buttonSizes[size],
         className,
@@ -126,7 +126,7 @@ export function Card({
     <div
       data-ui="card"
       className={cn(
-        "rounded-2xl border border-slate-200 bg-white shadow-sm",
+        "rounded-sm border border-[#dedbd3] bg-white",
         className,
       )}
     >
@@ -150,12 +150,12 @@ export function CardHeader({
     <div
       data-ui="card-heading"
       className={cn(
-        "flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4",
+        "flex items-start justify-between gap-4 border-b border-[#dedbd3] px-5 py-4",
         className,
       )}
     >
       <div>
-        <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+        <h3 className="text-2xl font-normal leading-tight text-[#0b1c46]">{title}</h3>
         {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
       </div>
       {action}
@@ -305,7 +305,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-sm border border-[#dedbd3] bg-white px-5 py-7 text-center">
       {icon && <div className="mb-3 text-slate-400">{icon}</div>}
       <p className="font-semibold text-slate-900">{title}</p>
       {description && <p className="mt-1 max-w-sm text-sm text-slate-500">{description}</p>}
@@ -334,7 +334,7 @@ export function Alert({
     danger: "border-rose-200 bg-rose-50 text-rose-800",
   };
   return (
-    <div className={cn("rounded-xl border px-4 py-3 text-sm", tones[tone])}>
+    <div className={cn("rounded-sm border px-4 py-3 text-sm", tones[tone])}>
       {title && <p className="font-bold">{title}</p>}
       {children}
     </div>

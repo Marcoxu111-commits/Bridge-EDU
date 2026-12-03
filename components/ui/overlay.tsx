@@ -34,7 +34,7 @@ export function Modal({
       />
       <div
         className={cn(
-          "relative z-10 max-h-[85vh] w-full overflow-y-auto rounded-2xl bg-white shadow-xl",
+          "relative z-10 max-h-[85vh] w-full overflow-y-auto rounded-sm border border-[#dedbd3] bg-white shadow-lg",
           wide ? "max-w-2xl" : "max-w-lg",
         )}
       >
@@ -63,13 +63,13 @@ export function Tabs({
   onChange: (key: string) => void;
 }) {
   return (
-    <div className="mb-4 flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
+    <div className="mb-4 flex flex-wrap gap-1 rounded-sm bg-[#f4f2ec] p-1">
       {tabs.map((t) => (
         <button
           key={t.key}
           onClick={() => onChange(t.key)}
           className={cn(
-            "flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors",
+            "flex items-center gap-1.5 rounded-sm px-3.5 py-2 text-sm font-semibold transition-colors",
             active === t.key
               ? "bg-white text-slate-900 shadow-sm"
               : "text-slate-500 hover:text-slate-800",

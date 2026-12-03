@@ -1,5 +1,6 @@
 "use client";
 
+import { FormPage } from "@/components/landing/form-page";
 import Link from "next/link";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -140,296 +141,287 @@ export default function TutorRegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 via-white to-white px-4 py-10">
-      <div className="mx-auto max-w-2xl">
-        <Link href="/" className="mb-8 flex items-center justify-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 font-extrabold text-white">
-            B
+    <FormPage title="Register as a tutor" intro="Apply to volunteer, share your availability, and practice teaching before your first session.">
+      <div className="mb-6">
+        <div className="mb-2 flex items-center justify-between text-xs font-bold text-slate-500">
+          <span>
+            Step {Math.min(step + 1, 4)} of 4 · {STEPS[step]}
           </span>
-          <span className="text-xl font-extrabold tracking-tight">Bridge EDU</span>
-        </Link>
-
-        <div className="mb-6">
-          <div className="mb-2 flex items-center justify-between text-xs font-bold text-slate-500">
-            <span>
-              Step {Math.min(step + 1, 4)} of 4 · {STEPS[step]}
-            </span>
-            <Badge tone="amber">
-              <HandHeart className="h-3 w-3" /> Tutor registration
-            </Badge>
-          </div>
-          <Progress value={(step / 4) * 100} barClassName="bg-amber-500" />
+          <Badge tone="amber">
+            <HandHeart className="h-3 w-3" /> Tutor registration
+          </Badge>
         </div>
+        <Progress value={(step / 4) * 100} barClassName="bg-amber-500" />
+      </div>
 
-        <Card>
-          <CardBody className="space-y-5">
-            {error && <Alert tone="danger">{error}</Alert>}
+      <Card>
+        <CardBody className="space-y-5">
+          {error && <Alert tone="danger">{error}</Alert>}
 
-            {step === 0 && (
-              <>
-                <StepIntro
-                  icon={<GraduationCap className="h-5 w-5" />}
-                  title="Join as a volunteer tutor"
-                  text="Tutoring on Bridge EDU counts toward volunteer hours and builds real teaching skills — with training and supervision built in."
+          {step === 0 && (
+            <>
+              <StepIntro
+                icon={<GraduationCap className="h-5 w-5" />}
+                title="Join as a volunteer tutor"
+                text="Tutoring on Bridge EDU counts toward volunteer hours and builds real teaching skills — with training and supervision built in."
+              />
+              <Field label="Full name" required>
+                <Input
+                  value={form.full_name}
+                  onChange={(e) => setForm({ ...form, full_name: e.target.value })}
                 />
-                <Field label="Full name" required>
-                  <Input
-                    value={form.full_name}
-                    onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                  />
-                </Field>
-                <Field label="Email" required>
-                  <Input
-                    type="email"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="you@school.ca"
-                  />
-                </Field>
-                <Field label="Password" required hint="At least 8 characters.">
-                  <Input
-                    type="password"
-                    value={form.password}
-                    onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  />
-                </Field>
-                <Field label="Phone (optional)">
-                  <Input
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  />
-                </Field>
-              </>
-            )}
-
-            {step === 1 && (
-              <>
-                <StepIntro
-                  icon={<Sparkles className="h-5 w-5" />}
-                  title="Your teaching profile"
-                  text="Students and coordinators see this like a mini-resume. Be specific and friendly."
+              </Field>
+              <Field label="Email" required>
+                <Input
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="you@school.ca"
                 />
-                <Field label="School" required>
-                  <Input
-                    value={form.school}
-                    onChange={(e) => setForm({ ...form, school: e.target.value })}
-                    placeholder="e.g. Richmond Green S.S."
+              </Field>
+              <Field label="Password" required hint="At least 8 characters.">
+                <Input
+                  type="password"
+                  value={form.password}
+                  onChange={(e) => setForm({ ...form, password: e.target.value })}
+                />
+              </Field>
+              <Field label="Phone (optional)">
+                <Input
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                />
+              </Field>
+            </>
+          )}
+
+          {step === 1 && (
+            <>
+              <StepIntro
+                icon={<Sparkles className="h-5 w-5" />}
+                title="Your teaching profile"
+                text="Students and coordinators see this like a mini-resume. Be specific and friendly."
+              />
+              <Field label="School" required>
+                <Input
+                  value={form.school}
+                  onChange={(e) => setForm({ ...form, school: e.target.value })}
+                  placeholder="e.g. Richmond Green S.S."
+                />
+              </Field>
+              <Field label="Your grade level">
+                <Select
+                  value={form.grade_level}
+                  onChange={(e) => setForm({ ...form, grade_level: Number(e.target.value) })}
+                >
+                  {[9, 10, 11, 12].map((g) => (
+                    <option key={g} value={g}>
+                      Grade {g}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <Field label="Subjects you can tutor" required>
+                <div className="flex flex-wrap gap-2">
+                  {SUBJECTS.map((s) => (
+                    <ChipToggle
+                      key={s}
+                      active={form.subjects.includes(s)}
+                      onClick={() =>
+                        setForm({ ...form, subjects: toggleInStr(form.subjects, s) })
+                      }
+                    >
+                      {s}
+                    </ChipToggle>
+                  ))}
+                </div>
+              </Field>
+              <Field label="Grade levels you want to teach" required>
+                <div className="flex flex-wrap gap-2">
+                  {GRADE_LEVELS.map((g) => (
+                    <ChipToggle
+                      key={g}
+                      active={form.teach_grade_levels.includes(g)}
+                      onClick={() =>
+                        setForm({
+                          ...form,
+                          teach_grade_levels: toggleIn(form.teach_grade_levels, g),
+                        })
+                      }
+                    >
+                      {g}
+                    </ChipToggle>
+                  ))}
+                </div>
+              </Field>
+              <Field label="Languages" required>
+                <div className="flex flex-wrap gap-2">
+                  {LANGUAGES.map((l) => (
+                    <ChipToggle
+                      key={l}
+                      active={form.languages.includes(l)}
+                      onClick={() =>
+                        setForm({ ...form, languages: toggleInStr(form.languages, l) })
+                      }
+                    >
+                      {l}
+                    </ChipToggle>
+                  ))}
+                </div>
+              </Field>
+              <Field
+                label="Short bio"
+                required
+                hint="2–3 sentences: who you are, how you teach, what you love about helping."
+              >
+                <Textarea
+                  rows={3}
+                  value={form.bio}
+                  onChange={(e) => setForm({ ...form, bio: e.target.value })}
+                  placeholder="e.g. Peer tutor for two years. I love making math feel less scary — graphs and slopes are my specialty."
+                />
+              </Field>
+            </>
+          )}
+
+          {step === 2 && (
+            <>
+              <StepIntro
+                icon={<Clock className="h-5 w-5" />}
+                title="When can you tutor?"
+                text="Students book sessions inside these windows (Eastern time). You set the caps so it never becomes too much."
+              />
+              <div className="space-y-2.5">
+                {[0, 1, 2, 3, 4, 5, 6].map((weekday) => (
+                  <WindowRow
+                    key={weekday}
+                    weekday={weekday}
+                    windows={windows}
+                    onChange={setWindows}
                   />
-                </Field>
-                <Field label="Your grade level">
+                ))}
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <Field label="Max minutes per day">
                   <Select
-                    value={form.grade_level}
-                    onChange={(e) => setForm({ ...form, grade_level: Number(e.target.value) })}
+                    value={form.daily_cap_minutes}
+                    onChange={(e) =>
+                      setForm({ ...form, daily_cap_minutes: Number(e.target.value) })
+                    }
                   >
-                    {[9, 10, 11, 12].map((g) => (
-                      <option key={g} value={g}>
-                        Grade {g}
+                    {[30, 45, 60, 90, 120, 180].map((m) => (
+                      <option key={m} value={m}>
+                        {m} min
                       </option>
                     ))}
                   </Select>
                 </Field>
-                <Field label="Subjects you can tutor" required>
-                  <div className="flex flex-wrap gap-2">
-                    {SUBJECTS.map((s) => (
-                      <ChipToggle
-                        key={s}
-                        active={form.subjects.includes(s)}
-                        onClick={() =>
-                          setForm({ ...form, subjects: toggleInStr(form.subjects, s) })
-                        }
-                      >
-                        {s}
-                      </ChipToggle>
+                <Field label="Max minutes per week">
+                  <Select
+                    value={form.weekly_cap_minutes}
+                    onChange={(e) =>
+                      setForm({ ...form, weekly_cap_minutes: Number(e.target.value) })
+                    }
+                  >
+                    {[60, 120, 180, 240, 300, 480].map((m) => (
+                      <option key={m} value={m}>
+                        {m} min
+                      </option>
                     ))}
-                  </div>
+                  </Select>
                 </Field>
-                <Field label="Grade levels you want to teach" required>
-                  <div className="flex flex-wrap gap-2">
-                    {GRADE_LEVELS.map((g) => (
-                      <ChipToggle
-                        key={g}
-                        active={form.teach_grade_levels.includes(g)}
-                        onClick={() =>
-                          setForm({
-                            ...form,
-                            teach_grade_levels: toggleIn(form.teach_grade_levels, g),
-                          })
-                        }
-                      >
-                        {g}
-                      </ChipToggle>
-                    ))}
-                  </div>
-                </Field>
-                <Field label="Languages" required>
-                  <div className="flex flex-wrap gap-2">
-                    {LANGUAGES.map((l) => (
-                      <ChipToggle
-                        key={l}
-                        active={form.languages.includes(l)}
-                        onClick={() =>
-                          setForm({ ...form, languages: toggleInStr(form.languages, l) })
-                        }
-                      >
-                        {l}
-                      </ChipToggle>
-                    ))}
-                  </div>
-                </Field>
-                <Field
-                  label="Short bio"
-                  required
-                  hint="2–3 sentences: who you are, how you teach, what you love about helping."
-                >
-                  <Textarea
-                    rows={3}
-                    value={form.bio}
-                    onChange={(e) => setForm({ ...form, bio: e.target.value })}
-                    placeholder="e.g. Peer tutor for two years. I love making math feel less scary — graphs and slopes are my specialty."
-                  />
-                </Field>
-              </>
-            )}
-
-            {step === 2 && (
-              <>
-                <StepIntro
-                  icon={<Clock className="h-5 w-5" />}
-                  title="When can you tutor?"
-                  text="Students book sessions inside these windows (Eastern time). You set the caps so it never becomes too much."
-                />
-                <div className="space-y-2.5">
-                  {[0, 1, 2, 3, 4, 5, 6].map((weekday) => (
-                    <WindowRow
-                      key={weekday}
-                      weekday={weekday}
-                      windows={windows}
-                      onChange={setWindows}
-                    />
-                  ))}
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label="Max minutes per day">
-                    <Select
-                      value={form.daily_cap_minutes}
-                      onChange={(e) =>
-                        setForm({ ...form, daily_cap_minutes: Number(e.target.value) })
-                      }
-                    >
-                      {[30, 45, 60, 90, 120, 180].map((m) => (
-                        <option key={m} value={m}>
-                          {m} min
-                        </option>
-                      ))}
-                    </Select>
-                  </Field>
-                  <Field label="Max minutes per week">
-                    <Select
-                      value={form.weekly_cap_minutes}
-                      onChange={(e) =>
-                        setForm({ ...form, weekly_cap_minutes: Number(e.target.value) })
-                      }
-                    >
-                      {[60, 120, 180, 240, 300, 480].map((m) => (
-                        <option key={m} value={m}>
-                          {m} min
-                        </option>
-                      ))}
-                    </Select>
-                  </Field>
-                </div>
-                <div className="space-y-2.5">
-                  <Checkbox
-                    label="Safeguarding agreement"
-                    description="I will follow the code of conduct: appropriate language and topics, no personal contact sharing during sessions, and I understand chat logs are reviewable by administrators for safety."
-                    checked={form.agree_safeguarding}
-                    onChange={(v) => setForm({ ...form, agree_safeguarding: v })}
-                  />
-                  <Checkbox
-                    label="Teaching standards agreement"
-                    description="I understand tutors must pass the teaching simulation (70/100), are approved by an administrator, and that repeated no-shows or poor conduct can lead to suspension."
-                    checked={form.agree_standards}
-                    onChange={(v) => setForm({ ...form, agree_standards: v })}
-                  />
-                </div>
-              </>
-            )}
-
-            {step === 3 && (
-              <>
-                <StepIntro
-                  icon={<ShieldCheck className="h-5 w-5" />}
-                  title="Pass the teaching simulation"
-                  text="Before any student sits with you, prove you can teach: the AI plays a student, and you score 70/100 or higher."
-                />
-                <TeachingSimulation
-                  compact
-                  onPassed={() => setPassed(true)}
-                />
-                {passed && (
-                  <Alert tone="success" title="Simulation passed">
-                    Great work. Finish below to send your application for
-                    administrator review.
-                  </Alert>
-                )}
-              </>
-            )}
-
-            {step === 4 && (
-              <div className="py-6 text-center">
-                <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                  <CheckCircle2 className="h-8 w-8" />
-                </span>
-                <h2 className="mt-4 text-2xl font-extrabold text-slate-900">
-                  Application submitted!
-                </h2>
-                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
-                  An administrator will review your profile and simulation score.
-                  You can set up your schedule and explore resources in the
-                  meantime — approval unlocks student bookings.
-                </p>
-                <div className="mt-6 flex justify-center gap-3">
-                  <LinkButton href="/dashboard">Go to dashboard</LinkButton>
-                </div>
               </div>
-            )}
+              <div className="space-y-2.5">
+                <Checkbox
+                  label="Safeguarding agreement"
+                  description="I will follow the code of conduct: appropriate language and topics, no personal contact sharing during sessions, and I understand chat logs are reviewable by administrators for safety."
+                  checked={form.agree_safeguarding}
+                  onChange={(v) => setForm({ ...form, agree_safeguarding: v })}
+                />
+                <Checkbox
+                  label="Teaching standards agreement"
+                  description="I understand tutors must pass the teaching simulation (70/100), are approved by an administrator, and that repeated no-shows or poor conduct can lead to suspension."
+                  checked={form.agree_standards}
+                  onChange={(v) => setForm({ ...form, agree_standards: v })}
+                />
+              </div>
+            </>
+          )}
 
-            {step < 4 && (
-              <div className="flex items-center justify-between border-t border-slate-100 pt-4">
-                <Button
-                  variant="ghost"
-                  onClick={() => setStep((s) => Math.max(0, s - 1))}
-                  disabled={step === 0}
-                >
-                  <ArrowLeft className="h-4 w-4" /> Back
+          {step === 3 && (
+            <>
+              <StepIntro
+                icon={<ShieldCheck className="h-5 w-5" />}
+                title="Pass the teaching simulation"
+                text="Before any student sits with you, prove you can teach: the AI plays a student, and you score 70/100 or higher."
+              />
+              <TeachingSimulation
+                compact
+                onPassed={() => setPassed(true)}
+              />
+              {passed && (
+                <Alert tone="success" title="Simulation passed">
+                  Great work. Finish below to send your application for
+                  administrator review.
+                </Alert>
+              )}
+            </>
+          )}
+
+          {step === 4 && (
+            <div className="py-6 text-center">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <CheckCircle2 className="h-8 w-8" />
+              </span>
+              <h2 className="mt-4 text-2xl font-extrabold text-slate-900">
+                Application submitted!
+              </h2>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
+                An administrator will review your profile and simulation score.
+                You can set up your schedule and explore resources in the
+                meantime — approval unlocks student bookings.
+              </p>
+              <div className="mt-6 flex justify-center gap-3">
+                <LinkButton href="/dashboard">Go to dashboard</LinkButton>
+              </div>
+            </div>
+          )}
+
+          {step < 4 && (
+            <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+              <Button
+                variant="ghost"
+                onClick={() => setStep((s) => Math.max(0, s - 1))}
+                disabled={step === 0}
+              >
+                <ArrowLeft className="h-4 w-4" /> Back
+              </Button>
+              {step < 2 ? (
+                <Button disabled={!canNext} onClick={() => setStep((s) => s + 1)}>
+                  Continue <ArrowRight className="h-4 w-4" />
                 </Button>
-                {step < 2 ? (
-                  <Button disabled={!canNext} onClick={() => setStep((s) => s + 1)}>
-                    Continue <ArrowRight className="h-4 w-4" />
-                  </Button>
-                ) : step === 2 ? (
-                  <Button disabled={!canNext} onClick={() => setStep(3)}>
-                    Start simulation <ArrowRight className="h-4 w-4" />
-                  </Button>
-                ) : (
-                  <Button disabled={!passed} loading={busy} onClick={submit}>
-                    Submit application
-                  </Button>
-                )}
-              </div>
-            )}
-          </CardBody>
-        </Card>
+              ) : step === 2 ? (
+                <Button disabled={!canNext} onClick={() => setStep(3)}>
+                  Start simulation <ArrowRight className="h-4 w-4" />
+                </Button>
+              ) : (
+                <Button disabled={!passed} loading={busy} onClick={submit}>
+                  Submit application
+                </Button>
+              )}
+            </div>
+          )}
+        </CardBody>
+      </Card>
 
-        <p className="mt-4 text-center text-xs text-slate-500">
-          {userId ? "" : "New here? "}
-          Already have an account?{" "}
-          <Link href="/login" className="font-bold text-indigo-600 hover:underline">
-            Sign in
-          </Link>
-        </p>
-      </div>
-    </div>
+      <p className="mt-4 text-center text-xs text-slate-500">
+        {userId ? "" : "New here? "}
+        Already have an account?{" "}
+        <Link href="/login" className="font-bold text-indigo-600 hover:underline">
+          Sign in
+        </Link>
+      </p>
+    </FormPage>
   );
 }
 
@@ -447,8 +439,8 @@ function StepIntro({
   text: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-amber-50/80 p-4">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-amber-600 shadow-sm">
+    <div className="flex items-start gap-3 rounded-sm bg-amber-50/80 p-4">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-amber-600">
         {icon}
       </span>
       <div>

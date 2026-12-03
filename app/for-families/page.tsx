@@ -68,172 +68,174 @@ const FAQ = [
 
 export default function ForFamiliesPage() {
   return (
-    <div className="pearl-glaze min-h-screen">
+    <div className="min-h-screen">
       <SiteHeader />
+      <main>
 
-      <section className="mx-auto max-w-4xl px-4 pb-6 pt-14 text-center sm:px-6">
-        <p className="text-sm font-bold text-slate-500">For families</p>
-        <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
-          Free tutoring, with nothing hidden.
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-          Bridge EDU serves young students, so consent, supervision and privacy
-          are part of how the platform works — explained here in plain language.
-        </p>
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <LinkButton href="/register/student" size="lg">
-            Register your student <ArrowRight className="h-4 w-4" />
-          </LinkButton>
-          <LinkButton href="/safety" variant="outline" size="lg">
-            Read the safety promise
-          </LinkButton>
-        </div>
-      </section>
+        <section className="page-width editorial-intro">
+          <p className="text-sm font-bold text-slate-500">For families</p>
+          <h1 className="mt-3 text-[#0b1c46]">
+            Free tutoring, with nothing hidden.
+          </h1>
+          <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-slate-600">
+            Bridge EDU serves young students, so consent, supervision and privacy
+            are part of how the platform works — explained here in plain language.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <LinkButton href="/register/student" size="lg">
+              Register your student <ArrowRight className="h-4 w-4" />
+            </LinkButton>
+            <LinkButton href="/safety" variant="outline" size="lg">
+              Read the safety promise
+            </LinkButton>
+          </div>
+        </section>
 
-      {/* what your child gets */}
-      <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-        <Card>
-          <CardBody>
-            <h2 className="text-xl font-bold text-slate-900">
-              What your child gets
-            </h2>
-            <ul className="mt-4 space-y-3">
-              {GETS.map((g) => (
-                <li key={g} className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                  <span className="text-sm leading-relaxed text-slate-700">{g}</span>
-                </li>
-              ))}
-            </ul>
-          </CardBody>
-        </Card>
-      </section>
-
-      {/* data & privacy */}
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
-          Data and privacy, plainly
-        </h2>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
-          {DATA.map((d) => (
-            <Card key={d.title}>
-              <CardBody>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                  <d.icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 font-bold text-slate-900">{d.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{d.text}</p>
-              </CardBody>
-            </Card>
-          ))}
-        </div>
-        <p className="mt-5 text-sm text-slate-500">
-          You can ask at any time to see your child&apos;s data or have it
-          deleted — email{" "}
-          <span className="font-semibold text-[#0B1C46]">privacy@bridgeedu.org</span>{" "}
-          and a person will handle it.
-        </p>
-      </section>
-
-      {/* consent */}
-      <section className="border-y border-[#e7e4da] bg-white py-14">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
-                Consent is part of registration
+        {/* what your child gets */}
+        <section className="page-width py-10">
+          <Card>
+            <CardBody>
+              <h2 className="text-xl font-bold text-slate-900">
+                What your child gets
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                For students under the age of consent, a parent or guardian
-                completes the consent step with them. Four things are explained
-                and agreed to, each with a full description on the safety page:
-              </p>
-              <ul className="mt-5 space-y-2.5">
-                {[
-                  "Participation in tutoring sessions and the code of conduct",
-                  "Storage of academic data needed to run tutoring",
-                  "Safeguarding: how to report and how reports are handled",
-                  "Optional session recording (opting out never excludes a student)",
-                ].map((c) => (
-                  <li key={c} className="flex items-start gap-3">
+              <ul className="mt-4 space-y-3">
+                {GETS.map((g) => (
+                  <li key={g} className="flex items-start gap-3">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                    <span className="text-sm leading-relaxed text-slate-700">{c}</span>
+                    <span className="text-sm leading-relaxed text-slate-700">{g}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-            <Card>
-              <CardBody>
-                <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
-                  Supervision model
-                </p>
-                <ul className="mt-4 space-y-3 text-sm text-slate-600">
-                  <li className="flex gap-3">
-                    <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1C46]" />
-                    <span>
-                      Group classes have a named adult supervisor who can join
-                      any session.
-                    </span>
-                  </li>
-                  <li className="flex gap-3">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1C46]" />
-                    <span>
-                      Administrators can enter session rooms and review chat
-                      logs when a concern is reported.
-                    </span>
-                  </li>
-                  <li className="flex gap-3">
-                    <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
-                    <span>
-                      Tutors who break conduct standards are suspended by
-                      administrators — not by an algorithm.
-                    </span>
-                  </li>
-                </ul>
-              </CardBody>
-            </Card>
-          </div>
-        </div>
-      </section>
+            </CardBody>
+          </Card>
+        </section>
 
-      {/* FAQ */}
-      <section className="py-14">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        {/* data & privacy */}
+        <section className="page-width py-10">
           <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
-            Questions parents ask
+            Data and privacy, plainly
           </h2>
-          <div className="mt-6 space-y-4">
-            {FAQ.map((f) => (
-              <Card key={f.q}>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            {DATA.map((d) => (
+              <Card key={d.title}>
                 <CardBody>
-                  <h3 className="font-bold text-slate-900">{f.q}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{f.a}</p>
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <d.icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-4 font-bold text-slate-900">{d.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{d.text}</p>
                 </CardBody>
               </Card>
             ))}
           </div>
-        </div>
-      </section>
+          <p className="mt-5 text-sm text-slate-500">
+            You can ask at any time to see your child&apos;s data or have it
+            deleted — email{" "}
+            <span className="font-semibold text-[#0B1C46]">privacy@bridgeedu.org</span>{" "}
+            and a person will handle it.
+          </p>
+        </section>
 
-      {/* CTA */}
-      <section className="border-t border-[#e7e4da] bg-white py-14 text-center">
-        <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
-          Still deciding?
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-slate-600">
-          Read the full safety and privacy promise, or reach us directly at
-          safeguarding@bridgeedu.org — a person answers.
-        </p>
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <LinkButton href="/register/student" size="lg">
-            Register your student <ArrowRight className="h-4 w-4" />
-          </LinkButton>
-          <LinkButton href="/safety" variant="outline" size="lg">
-            Safety & privacy promise
-          </LinkButton>
-        </div>
-      </section>
+        {/* consent */}
+        <section className="border-y border-[#e7e4da] bg-white py-10">
+          <div className="page-width">
+            <div className="grid items-center gap-10 lg:grid-cols-2">
+              <div>
+                <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+                  Consent is part of registration
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                  For students under the age of consent, a parent or guardian
+                  completes the consent step with them. Four things are explained
+                  and agreed to, each with a full description on the safety page:
+                </p>
+                <ul className="mt-5 space-y-2.5">
+                  {[
+                    "Participation in tutoring sessions and the code of conduct",
+                    "Storage of academic data needed to run tutoring",
+                    "Safeguarding: how to report and how reports are handled",
+                    "Optional session recording (opting out never excludes a student)",
+                  ].map((c) => (
+                    <li key={c} className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                      <span className="text-sm leading-relaxed text-slate-700">{c}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Card>
+                <CardBody>
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                    Supervision model
+                  </p>
+                  <ul className="mt-4 space-y-3 text-sm text-slate-600">
+                    <li className="flex gap-3">
+                      <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1C46]" />
+                      <span>
+                        Group classes have a named adult supervisor who can join
+                        any session.
+                      </span>
+                    </li>
+                    <li className="flex gap-3">
+                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1C46]" />
+                      <span>
+                        Administrators can enter session rooms and review chat
+                        logs when a concern is reported.
+                      </span>
+                    </li>
+                    <li className="flex gap-3">
+                      <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                      <span>
+                        Tutors who break conduct standards are suspended by
+                        administrators — not by an algorithm.
+                      </span>
+                    </li>
+                  </ul>
+                </CardBody>
+              </Card>
+            </div>
+          </div>
+        </section>
 
+        {/* FAQ */}
+        <section className="py-10">
+          <div className="page-width">
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+              Questions parents ask
+            </h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {FAQ.map((f) => (
+                <Card key={f.q}>
+                  <CardBody>
+                    <h3 className="font-bold text-slate-900">{f.q}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{f.a}</p>
+                  </CardBody>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="border-t border-[#e7e4da] bg-white py-10 text-center">
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+            Still deciding?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-slate-600">
+            Read the full safety and privacy promise, or reach us directly at
+            safeguarding@bridgeedu.org — a person answers.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <LinkButton href="/register/student" size="lg">
+              Register your student <ArrowRight className="h-4 w-4" />
+            </LinkButton>
+            <LinkButton href="/safety" variant="outline" size="lg">
+              Safety & privacy promise
+            </LinkButton>
+          </div>
+        </section>
+
+      </main>
       <SiteFooter />
     </div>
   );

@@ -32,10 +32,10 @@ const sectionHeading =
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#fdfcf9] text-[#303946] [--font-sans:Arial,Helvetica,sans-serif] font-sans">
+    <div className="min-h-screen bg-[#fdfcf9] text-[#303946] font-sans">
       <SiteHeader />
       <main>
-        <section className="mx-auto grid max-w-[100rem] items-center gap-7 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:px-12 lg:py-12">
+        <section className="page-width grid items-center gap-7 py-8 sm:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:py-12">
           <div>
             <h1 className="max-w-[19ch] font-serif text-[clamp(2.65rem,5vw,4.25rem)] font-normal leading-[1.02] tracking-normal text-[#0b1c46]">
               Free peer tutoring — reaching students globally
@@ -77,7 +77,7 @@ export default function LandingPage() {
         </section>
 
         <section className="border-y border-[#dedbd3] bg-white" aria-labelledby="first-session">
-          <div className="mx-auto grid max-w-[100rem] gap-6 px-5 py-9 sm:px-8 lg:px-12 lg:py-11">
+          <div className="page-width grid gap-6 py-9 lg:py-11">
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
               <h2 id="first-session" className={sectionHeading}>
                 Your first tutoring session
@@ -107,7 +107,7 @@ export default function LandingPage() {
             sizes="100vw"
             className="-z-10 object-cover object-[center_42%] opacity-[0.12]"
           />
-          <div className="mx-auto grid max-w-[100rem] gap-7 px-5 py-9 sm:px-8 md:grid-cols-[1.2fr_1fr] md:gap-x-12 lg:px-12 lg:py-11">
+          <div className="page-width grid gap-7 py-9 md:grid-cols-[1.2fr_1fr] md:gap-x-12 lg:py-11">
             <div>
               <h2 id="families" className={sectionHeading}>What families should know</h2>
               <p className="mt-4 max-w-[53ch] leading-relaxed">

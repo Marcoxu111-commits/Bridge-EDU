@@ -17,7 +17,7 @@ export function Label({
 }
 
 const fieldBase =
-  "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-400";
+  "w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-400";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(fieldBase, className)} {...props} />;
@@ -55,7 +55,7 @@ export function Checkbox({
   return (
     <label
       className={cn(
-        "flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5 transition-colors hover:border-indigo-300",
+        "flex cursor-pointer items-start gap-3 rounded-sm border border-slate-200 bg-white p-3.5 transition-colors hover:border-indigo-300",
         checked && "border-indigo-400 bg-indigo-50/50",
         className,
       )}
@@ -120,7 +120,7 @@ export function Toggle({
           type="button"
           onClick={() => onChange(o.value)}
           className={cn(
-            "rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors",
+            "rounded-sm border px-3.5 py-2 text-sm font-semibold transition-colors",
             value === o.value
               ? "border-indigo-500 bg-indigo-50 text-indigo-700"
               : "border-slate-200 bg-white text-slate-600 hover:border-slate-300",

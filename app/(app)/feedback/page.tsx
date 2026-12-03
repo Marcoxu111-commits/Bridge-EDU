@@ -143,7 +143,7 @@ function PlatformForm() {
     );
   }
   return (
-    <Card className="max-w-xl">
+    <Card className="max-w-4xl">
       <CardBody className="space-y-4">
         <div>
           <p className="mb-2 text-sm font-bold text-slate-800">
@@ -209,7 +209,7 @@ function SessionForm() {
   const current = list.find((s) => s.id === sessionId) ?? null;
 
   return (
-    <div className="max-w-xl space-y-4">
+    <div className="max-w-4xl space-y-4">
       {list.length === 0 ? (
         <Alert tone="info" title="No completed sessions yet">
           After a session ends, you can rate the experience here.
