@@ -161,11 +161,11 @@ function StudentDashboard() {
         title={`Welcome back, ${me.profile.full_name.split(" ")[0]}`}
         subtitle="Here is what is happening with your learning this week."
       />
-      <div className="space-y-6">
+      <div className="space-y-5">
         {next ? (
           <NextSessionCard session={next} role="student" />
         ) : (
-          <Card className="border-dashed">
+          <Card>
             <CardBody className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h3 className="font-bold text-slate-900">No sessions booked yet</h3>
@@ -200,7 +200,7 @@ function StudentDashboard() {
           </Card>
         )}
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="peer-dashboard-stats grid sm:grid-cols-3">
           <StatCard
             label="Upcoming sessions"
             value={sessions.data?.length ?? 0}
@@ -226,11 +226,11 @@ function StudentDashboard() {
           />
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          <Card className="lg:col-span-2">
+        <div className="grid items-start gap-5 xl:grid-cols-[1.4fr_1fr]">
+          <Card>
             <CardHeader
               title="Coming up"
-              subtitle="All your sessions and class meetings"
+              subtitle="Sessions and class meetings after your next booking"
               action={
                 <Link href="/schedule" className="text-xs font-bold text-indigo-600 hover:underline">
                   View calendar
@@ -262,7 +262,7 @@ function StudentDashboard() {
             />
             <CardBody>
               {homeworkDue.length === 0 ? (
-                <p className="py-6 text-center text-sm text-slate-400">
+                <p className="py-2 text-sm text-slate-600">
                   Nothing due right now
                 </p>
               ) : (
@@ -275,7 +275,7 @@ function StudentDashboard() {
                     return (
                       <li
                         key={hw.id}
-                        className={cn("rounded-xl border p-3", tone.bg, tone.border)}
+                        className={cn("rounded-sm border p-3", tone.bg, tone.border)}
                       >
                         <p className="text-sm font-bold text-slate-900">{hw.title}</p>
                         <p className="mt-0.5 text-xs text-slate-500">
@@ -345,7 +345,7 @@ function TutorDashboard() {
         title={`Welcome back, ${me.profile.full_name.split(" ")[0]}`}
         subtitle="Here is your teaching week at a glance."
       />
-      <div className="space-y-6">
+      <div className="space-y-5">
         {status === "pending_review" && (
           <Card className="border-amber-200 bg-amber-50/60">
             <CardBody className="text-sm text-amber-900">
@@ -360,7 +360,7 @@ function TutorDashboard() {
         {next ? (
           <NextSessionCard session={next} role="tutor" />
         ) : (
-          <Card className="border-dashed">
+          <Card>
             <CardBody className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h3 className="font-bold text-slate-900">No sessions booked yet</h3>
@@ -394,7 +394,7 @@ function TutorDashboard() {
           </Card>
         )}
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="peer-dashboard-stats grid sm:grid-cols-3">
           <StatCard
             label="This week"
             value={`${summary?.weekly_minutes ?? 0} min`}
@@ -424,7 +424,7 @@ function TutorDashboard() {
           </CardBody>
         </Card>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid items-start gap-5 xl:grid-cols-[1.4fr_1fr]">
           <Card>
             <CardHeader title="Coming up" subtitle="Sessions you are teaching" />
             <CardBody>
@@ -443,7 +443,7 @@ function TutorDashboard() {
             />
             <CardBody>
               {myClasses.length === 0 ? (
-                <p className="py-6 text-center text-sm text-slate-400">
+                <p className="py-2 text-sm text-slate-600">
                   No classes assigned yet.
                 </p>
               ) : (
@@ -451,7 +451,7 @@ function TutorDashboard() {
                   {myClasses.map((c) => (
                     <li
                       key={c.id}
-                      className="flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3"
+                      className="flex items-center justify-between rounded-sm border border-slate-200 px-4 py-3"
                     >
                       <div>
                         <p className="text-sm font-bold text-slate-900">{c.name}</p>

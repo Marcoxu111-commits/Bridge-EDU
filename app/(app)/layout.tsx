@@ -65,6 +65,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   }
 
   const role = me.profile.role;
+  const isPeerDashboard = pathname === "/dashboard" && role !== "admin";
   const items = NAV.filter((n) => n.roles.includes(role));
   const sidebar = (
     <div className="flex h-full flex-col">
@@ -87,7 +88,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </div>
-      <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-4">
+      <nav aria-label="Dashboard navigation" className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-4">
         {items.map((item) => {
           const active =
             pathname === item.href ||
@@ -96,6 +97,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={active ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
               className={cn(
                 "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors",
@@ -131,7 +133,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className={cn("flex min-h-screen bg-slate-50", isPeerDashboard && "peer-dashboard-shell")}>
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-slate-200 bg-white lg:block">
         {sidebar}
       </aside>
@@ -151,6 +153,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur lg:hidden">
           <button
+            aria-label="Open dashboard navigation"
             onClick={() => setMobileOpen(true)}
             className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
           >

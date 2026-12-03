@@ -124,6 +124,7 @@ export function Card({
 }) {
   return (
     <div
+      data-ui="card"
       className={cn(
         "rounded-2xl border border-slate-200 bg-white shadow-sm",
         className,
@@ -147,6 +148,7 @@ export function CardHeader({
 }) {
   return (
     <div
+      data-ui="card-heading"
       className={cn(
         "flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4",
         className,
@@ -181,7 +183,7 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div data-ui="page-heading" className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
         <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
           {title}

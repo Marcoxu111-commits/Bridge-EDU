@@ -227,3 +227,110 @@ strong,
     radial-gradient(900px 480px at 95% 0%, rgba(243, 241, 233, 0.9) 0%, rgba(243, 241, 233, 0) 60%),
     linear-gradient(180deg, #fdfcf9 0%, #faf9f4 55%, #f5f3ec 100%);
 }
+
+/* The student and tutor overview pages share the public site's type and palette. */
+.peer-dashboard-shell {
+  --font-sans: Arial, Helvetica, sans-serif;
+  background: #fdfcf9;
+  color: #303946;
+  font-family: var(--font-sans);
+}
+
+.peer-dashboard-shell :is(aside, header) {
+  border-color: #dedbd3;
+}
+
+.peer-dashboard-shell :where(.font-bold, .font-extrabold) {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+}
+
+.peer-dashboard-shell :is(h1, h2, h3) {
+  color: #0b1c46;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.peer-dashboard-shell [data-ui="page-heading"] {
+  border-bottom: 1px solid #dedbd3;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.15rem;
+}
+
+.peer-dashboard-shell [data-ui="page-heading"] h1 {
+  font-size: clamp(2.35rem, 4vw, 3.65rem);
+  line-height: 1.04;
+}
+
+.peer-dashboard-shell [data-ui="page-heading"] p {
+  color: #535a65;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.peer-dashboard-shell [data-ui="card"] {
+  border-color: #dedbd3;
+  border-radius: 0.2rem;
+  box-shadow: none;
+}
+
+.peer-dashboard-shell [data-ui="card-heading"] {
+  border-color: #dedbd3;
+}
+
+.peer-dashboard-shell [data-ui="card"] h3 {
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.peer-dashboard-shell main :is(a, button).bg-indigo-600 {
+  background-color: #4169e1;
+  border-radius: 0.2rem;
+  box-shadow: none;
+}
+
+.peer-dashboard-shell main :is(a, button).bg-indigo-600:hover {
+  background-color: #3057c9;
+}
+
+.peer-dashboard-shell nav a {
+  border-radius: 0.2rem;
+}
+
+.peer-dashboard-shell nav a[aria-current="page"] {
+  background: #eef2fd;
+  color: #2448ab;
+}
+
+.peer-dashboard-stats {
+  border-block: 1px solid #dedbd3;
+}
+
+.peer-dashboard-stats [data-ui="card"] {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.peer-dashboard-stats [data-ui="card"] + [data-ui="card"] {
+  border-top: 1px solid #dedbd3;
+}
+
+.peer-dashboard-stats .uppercase {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.peer-dashboard-stats .font-extrabold {
+  color: #0b1c46;
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+@media (min-width: 640px) {
+  .peer-dashboard-stats [data-ui="card"] + [data-ui="card"] {
+    border-top: 0;
+    border-left: 1px solid #dedbd3;
+  }
+}
