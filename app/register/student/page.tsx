@@ -3,11 +3,11 @@
 import { FormPage } from "@/components/landing/form-page";
 import Link from "next/link";
 import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+import { ageFromBirthDate } from "@/lib/student-birth-date";
 import {
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
   ClipboardList,
   GraduationCap,
   ShieldCheck,
@@ -28,28 +28,24 @@ import {
 import { Checkbox, Field, Input, Select, Textarea, Toggle } from "@/components/ui/form";
 import { cn } from "@/lib/utils";
 
-const STEPS = ["About you", "School", "Learning profile", "Guardian & consent", "Diagnostic"];
-const SUBJECTS = ["Math", "English", "Science", "Other"];
+const STEPS = ["About you", "School", "Learning profile", "Guardian & consent"];
 const LANGUAGES = ["English", "French", "Spanish", "Amharic", "Somali", "Tigrinya", "Korean", "Mandarin", "Arabic", "Other"];
-const BOARDS = ["YRDSB", "TDSB", "Other / not sure"];
-const REGIONS = ["York Region", "Toronto", "Ethiopia cohort", "Other"];
 
 export default function StudentRegisterPage() {
-  const { me } = useSession();
-  const queryClient = useQueryClient();
+  const { me, refresh } = useSession();
+  const router = useRouter();
   const [step, setStep] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
     full_name: "",
+    date_of_birth: "",
     email: "",
     password: "",
     phone: "",
-    grade_level: 9,
+    grade_level: 0,
     school: "",
-    school_board: "YRDSB",
-    region: "York Region",
-    subjects_needed: [] as string[],
+    region: "",
     languages: ["English"] as string[],
     weekly_minutes_target: 60,
     connection_quality: "good" as "good" | "limited" | "low_data",
@@ -82,17 +78,18 @@ export default function StudentRegisterPage() {
     return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
   }
 
+  const age = ageFromBirthDate(form.date_of_birth);
+  const guardianRequired = age !== null && age < 16;
   const canNext = [
     form.full_name.trim().length >= 2 &&
       form.email.includes("@") &&
-      form.password.length >= 8,
-    form.grade_level >= 1,
-    form.subjects_needed.length > 0 && form.languages.length > 0,
+      form.password.length >= 8 && age !== null && form.grade_level >= 1,
+    true,
+    form.languages.length > 0,
     form.consent_participate &&
       form.consent_data &&
       form.consent_safeguarding &&
-      (form.grade_level >= 9 ? true : form.guardian_name.trim().length > 1 && form.guardian_email.includes("@")),
-    true,
+      (!guardianRequired || (form.guardian_name.trim().length > 1 && form.guardian_email.includes("@"))),
   ][step];
 
   async function submit() {
@@ -101,14 +98,14 @@ export default function StudentRegisterPage() {
     try {
       await apiPost("/api/register/student", {
         full_name: form.full_name.trim(),
+        date_of_birth: form.date_of_birth,
         email: form.email.trim(),
         password: form.password,
         phone: form.phone.trim() || null,
         grade_level: form.grade_level,
         school: form.school.trim() || null,
-        school_board: form.school_board || null,
-        region: form.region || null,
-        subjects_needed: form.subjects_needed,
+        region: form.region.trim() || null,
+        subjects_needed: ["English"],
         languages: form.languages,
         weekly_minutes_target: form.weekly_minutes_target,
         connection_quality: form.connection_quality,
@@ -121,17 +118,14 @@ export default function StudentRegisterPage() {
             ? "granted"
             : "pending",
       });
-      if (!me?.demoMode) {
-        const client = supabaseBrowser();
-        if (client) {
-          await client.auth.signInWithPassword({
-            email: form.email.trim(),
-            password: form.password,
-          });
-        }
+      const client = supabaseBrowser();
+      const signIn = await client?.auth.signInWithPassword({ email: form.email.trim(), password: form.password });
+      if (!signIn || signIn.error) {
+        router.replace("/login");
+        return;
       }
-      queryClient.clear();
-      setStep(4);
+      await refresh();
+      router.replace("/dashboard");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Registration failed");
     } finally {
@@ -140,7 +134,7 @@ export default function StudentRegisterPage() {
   }
 
   return (
-    <FormPage title="Register as a student" intro="Create an account to get free help in math or English from a volunteer peer tutor.">
+    <FormPage title="Register as a student" intro="Create an account to get free help in English from a volunteer peer tutor.">
       <div className="mb-6">
         <div className="mb-2 flex items-center justify-between text-xs font-bold text-slate-500">
           <span>
@@ -164,23 +158,50 @@ export default function StudentRegisterPage() {
                 title="First, a little about you"
                 text="This creates your account. We collect the minimum we need — you can read exactly what we store on our safety page."
               />
-              <Field label="Full name" required>
+              <Field label="Full name" htmlFor="student-name" required>
                 <Input
+    id="student-name"
                   value={form.full_name}
                   onChange={(e) => setForm({ ...form, full_name: e.target.value })}
                   placeholder="Your first and last name"
                 />
               </Field>
-              <Field label="Email" required hint="Used to sign in. We never share it.">
+              <Field label="Date of birth" htmlFor="student-birthdate" required hint="Used to determine whether guardian consent is needed.">
                 <Input
+    id="student-birthdate"
+                  type="date"
+                  autoComplete="bday"
+                  max={new Date().toISOString().slice(0, 10)}
+                  value={form.date_of_birth}
+                  onChange={(e) => setForm({ ...form, date_of_birth: e.target.value })}
+                />
+              </Field>
+              <Field label="Current grade level" htmlFor="student-grade" required>
+                <Select
+    id="student-grade"
+                  value={form.grade_level}
+                  onChange={(e) => setForm({ ...form, grade_level: Number(e.target.value) })}
+                >
+                  <option value={0}>Choose your grade</option>
+                  {Array.from({ length: 12 }, (_, i) => i + 1).map((g) => (
+                    <option key={g} value={g}>
+                      Grade {g}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <Field label="Email" htmlFor="student-email" required hint="Used to sign in. We never share it.">
+                <Input
+    id="student-email"
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="you@example.org"
                 />
               </Field>
-              <Field label="Password" required hint="At least 8 characters.">
+              <Field label="Password" htmlFor="student-password" required hint="At least 8 characters.">
                 <Input
+    id="student-password"
                   type="password"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
@@ -203,47 +224,21 @@ export default function StudentRegisterPage() {
                 title="Your school details"
                 text="This helps us match you with tutors who know your curriculum."
               />
-              <Field label="Grade level" required>
-                <Select
-                  value={form.grade_level}
-                  onChange={(e) => setForm({ ...form, grade_level: Number(e.target.value) })}
-                >
-                  {Array.from({ length: 12 }, (_, i) => i + 1).map((g) => (
-                    <option key={g} value={g}>
-                      Grade {g}
-                    </option>
-                  ))}
-                </Select>
-              </Field>
               <Field label="School name">
                 <Input
                   value={form.school}
                   onChange={(e) => setForm({ ...form, school: e.target.value })}
-                  placeholder="e.g. Richmond Green S.S."
+                  autoComplete="organization"
                 />
               </Field>
-              <div className="grid grid-cols-2 gap-4">
-                <Field label="School board">
-                  <Select
-                    value={form.school_board}
-                    onChange={(e) => setForm({ ...form, school_board: e.target.value })}
-                  >
-                    {BOARDS.map((b) => (
-                      <option key={b}>{b}</option>
-                    ))}
-                  </Select>
-                </Field>
-                <Field label="Region / program">
-                  <Select
-                    value={form.region}
-                    onChange={(e) => setForm({ ...form, region: e.target.value })}
-                  >
-                    {REGIONS.map((r) => (
-                      <option key={r}>{r}</option>
-                    ))}
-                  </Select>
-                </Field>
-              </div>
+              <Field label="Country">
+                <Input
+                  autoComplete="country-name"
+                  placeholder="e.g. Ethiopia"
+                  value={form.region}
+                  onChange={(e) => setForm({ ...form, region: e.target.value })}
+                />
+              </Field>
             </>
           )}
 
@@ -254,24 +249,6 @@ export default function StudentRegisterPage() {
                 title="What do you need help with?"
                 text="Be honest — this is how we find the right tutor for the right gaps."
               />
-              <Field label="Subjects you need help with" required>
-                <div className="flex flex-wrap gap-2">
-                  {SUBJECTS.map((s) => (
-                    <ChipToggle
-                      key={s}
-                      active={form.subjects_needed.includes(s)}
-                      onClick={() =>
-                        setForm({
-                          ...form,
-                          subjects_needed: toggleIn(form.subjects_needed, s),
-                        })
-                      }
-                    >
-                      {s}
-                    </ChipToggle>
-                  ))}
-                </div>
-              </Field>
               <Field label="Languages you speak" required>
                 <div className="flex flex-wrap gap-2">
                   {LANGUAGES.map((l) => (
@@ -320,7 +297,7 @@ export default function StudentRegisterPage() {
               </Field>
               <Field
                 label="Anything your tutor should know? (optional)"
-                hint="For example: 'I get nervous reading out loud' or 'I mix up fractions'."
+                hint="For example: 'I get nervous reading out loud' or 'I struggle to write paragraphs'."
               >
                 <Textarea
                   rows={3}
@@ -339,18 +316,18 @@ export default function StudentRegisterPage() {
                 text="Because many Bridge EDU students are minors, a parent or guardian is informed and consent is recorded. This step is required."
               />
               <p className="text-sm font-semibold text-slate-700">
-                {form.grade_level >= 9
-                  ? "If you are under 16, please fill this in with your guardian. Students 16+ may consent themselves."
-                  : "A parent or guardian must complete this part with you."}
+                {guardianRequired
+                  ? "A parent or guardian must complete this part with you."
+                  : "Students aged 16 or older can complete this step themselves."}
               </p>
               <div className="grid gap-4 sm:grid-cols-3">
-                <Field label="Guardian name">
+                <Field label="Guardian name" required={guardianRequired}>
                   <Input
                     value={form.guardian_name}
                     onChange={(e) => setForm({ ...form, guardian_name: e.target.value })}
                   />
                 </Field>
-                <Field label="Guardian email">
+                <Field label="Guardian email" required={guardianRequired}>
                   <Input
                     type="email"
                     value={form.guardian_email}
@@ -394,30 +371,6 @@ export default function StudentRegisterPage() {
                 Read the full safety & privacy promise →
               </Link>
             </>
-          )}
-
-          {step === 4 && (
-            <div className="py-6 text-center">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                <CheckCircle2 className="h-8 w-8" />
-              </span>
-              <h2 className="mt-4 text-2xl font-extrabold text-slate-900">
-                You&apos;re registered
-              </h2>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
-                Next: take a short math or English diagnostic. It tells your
-                future tutor exactly what to help with — and it is how you will
-                see your growth over time.
-              </p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <LinkButton href="/assessment">
-                  <ClipboardList className="h-4 w-4" /> Take my first diagnostic
-                </LinkButton>
-                <LinkButton href="/dashboard" variant="outline">
-                  Go to dashboard
-                </LinkButton>
-              </div>
-            </div>
           )}
 
           {step < 4 && (

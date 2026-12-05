@@ -46,7 +46,7 @@ export function TeachingSimulation({
     setBusy(true);
     try {
       const res = await apiPost<{ assessment: TutorAssessment }>("/api/simulation", {
-        subject: "Math",
+        subject: "English",
         topic: null,
       });
       setAssessment(res.assessment);

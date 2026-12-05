@@ -14,7 +14,7 @@ export function FormPage({
     <>
       <header className="border-b border-[#dedbd3]">
         <div className="page-width flex min-h-16 items-center">
-          <Link href="/" className="font-serif text-2xl text-[#0b1c46]">
+          <Link href="/" className="text-2xl text-[#0b1c46]">
             Bridge EDU
           </Link>
         </div>

@@ -107,7 +107,6 @@ function CreateClassModal({
   const admins = people.filter((p) => p.role === "admin");
   const [form, setForm] = useState({
     name: "",
-    subject: "English",
     level: "",
     curriculum_tag: "",
     description: "",
@@ -117,6 +116,7 @@ function CreateClassModal({
   const mutation = useMutation({
     mutationFn: () =>
       apiPost("/api/classes", {
+        subject: "English",
         ...form,
         curriculum_tag: form.curriculum_tag || null,
         description: form.description || null,
@@ -139,16 +139,6 @@ function CreateClassModal({
           />
         </Field>
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Subject" required>
-            <Select
-              value={form.subject}
-              onChange={(e) => setForm({ ...form, subject: e.target.value })}
-            >
-              {["English", "Math", "Science", "Other"].map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </Select>
-          </Field>
           <Field label="Level" required>
             <Input
               value={form.level}

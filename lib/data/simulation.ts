@@ -16,18 +16,6 @@ interface Scenario {
 }
 
 const SCENARIOS: Record<string, Scenario[]> = {
-  Math: [
-    {
-      label: "A student who mixes up rise and run",
-      persona:
-        "A grade 9 student learning slope. You mix up rise and run, and you cannot see what slope means in real life. Ask short, confused questions. Never break character.",
-    },
-    {
-      label: "A student stuck on fractions",
-      persona:
-        "A grade 6 student who is embarrassed to admit they still find fractions hard. Act shy at first, then slowly open up. Ask short questions. Never break character.",
-    },
-  ],
   English: [
     {
       label: "A shy reader with a language barrier",

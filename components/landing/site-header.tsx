@@ -86,8 +86,7 @@ export function SiteHeader() {
           <div className="page-width flex items-center gap-3 py-2.5">
             <Info className="h-4 w-4 shrink-0 text-[#0B1C46]" />
             <p className="text-sm text-slate-700">
-              Now in pilot: free tutoring for students in under-resourced
-              communities.{" "}
+              Now in pilot: free English tutoring for students in Ethiopia and other African countries.{" "}
               <Link
                 href="/register/student"
                 className="font-bold text-[#0B1C46] underline underline-offset-2"
@@ -110,6 +109,8 @@ export function SiteHeader() {
         <div className="page-width grid h-16 grid-cols-[1fr_auto_1fr] items-center">
           <div className="relative flex items-center">
             <button
+              type="button"
+              aria-expanded={exploreOpen}
               onClick={() => setExploreOpen((o) => !o)}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#f0eee7]",
@@ -170,6 +171,7 @@ export function SiteHeader() {
                     {ENGLISH_TRACKS.map((t) => (
                       <button
                         key={t.key}
+                        aria-pressed={active === t.key}
                         onClick={() => setActive(t.key)}
                         className={cn(
                           "flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-left text-sm font-semibold text-slate-700",

@@ -1,18 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   AlertTriangle,
   ArrowRight,
   GraduationCap,
   ShieldAlert,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { apiGet } from "@/lib/api-client";
+import { useEnglishRequirement } from "@/lib/hooks/use-english-requirement";
 import { useSession } from "@/lib/hooks/use-session";
 import { formatDateTime } from "@/lib/time";
+import { EnglishOnboarding } from "@/components/features/english-onboarding";
 import { QuickFeedback } from "@/components/features/quick-feedback";
 import { cn, subjectTone } from "@/lib/utils";
 import type { Class, Resource, Session } from "@/lib/types";
@@ -70,9 +72,6 @@ interface StatsPayload {
 interface HomeworkPayload {
   submissions: { homework_id: string }[];
 }
-interface AssessmentsPayload {
-  attempts: { id: string }[];
-}
 
 export default function DashboardPage() {
   const { me } = useSession();
@@ -81,6 +80,24 @@ export default function DashboardPage() {
   if (role === "student") return <StudentDashboard />;
   if (role === "tutor") return <TutorDashboard />;
   return <AdminDashboard />;
+}
+
+function DashboardGreeting({ name, dashboard }: { name: string; dashboard: string }) {
+  const [visible, setVisible] = useState(true);
+
+  return (
+    <>
+      <h1 className="sr-only">{dashboard}</h1>
+      {visible && (
+        <p
+          className="dashboard-greeting mb-5 text-[clamp(1.65rem,3vw,2.75rem)] font-semibold leading-tight text-[#0b1c46]"
+          onAnimationEnd={() => setVisible(false)}
+        >
+          Welcome back, {name}
+        </p>
+      )}
+    </>
+  );
 }
 
 function useUpcomingSessions() {
@@ -119,10 +136,7 @@ function StudentDashboard() {
     queryKey: ["homework", "mine"],
     queryFn: () => apiGet<HomeworkPayload>("/api/homework"),
   });
-  const assessments = useQuery({
-    queryKey: ["assessments", "mine"],
-    queryFn: () => apiGet<AssessmentsPayload>("/api/assessments"),
-  });
+  const { attempts, locked } = useEnglishRequirement();
 
   const myClassIds = new Set((enrollments.data?.enrollments ?? []).map((e) => e.class_id));
   const myClassNames = new Map(
@@ -149,7 +163,6 @@ function StudentDashboard() {
   const next = sessions.data?.[0];
   const rest = (sessions.data ?? []).slice(1, 6);
   const delta = progress.data?.progress.delta_growth;
-  const hasAttempts = (assessments.data?.attempts.length ?? 0) > 0;
 
   if (!me || sessions.isLoading) {
     return <Spinner className="mx-auto mt-16" />;
@@ -157,11 +170,20 @@ function StudentDashboard() {
 
   return (
     <>
-      <PageHeader
-        title={`Welcome back, ${me.profile.full_name.split(" ")[0]}`}
-        subtitle="Here is what is happening with your learning this week."
+      <DashboardGreeting
+        name={me.profile.full_name.split(" ")[0]}
+        dashboard="Student dashboard"
       />
       <div className="space-y-5">
+        {locked && attempts && (
+          <EnglishOnboarding
+            key={me.profile.id}
+            studentId={me.profile.id}
+            showOnFirstVisit={me.englishOnboarding}
+            unfinishedAttempt={[...attempts].reverse().find((attempt) =>
+              attempt.subject === "english" && !attempt.submitted_at)}
+          />
+        )}
         {next ? (
           <NextSessionCard session={next} role="student" />
         ) : (
@@ -170,32 +192,18 @@ function StudentDashboard() {
               <div>
                 <h3 className="font-bold text-slate-900">No sessions booked yet</h3>
                 <p className="text-sm text-slate-500">
-                  Take your diagnostic, then find a tutor matched to your gaps.
+                  {locked ? "Booking unlocks when you finish the English diagnostic." : "Find a tutor to book your first lesson."}
                 </p>
               </div>
-              <LinkButton href="/find-tutor">
-                Find a tutor <ArrowRight className="h-4 w-4" />
-              </LinkButton>
-            </CardBody>
-          </Card>
-        )}
-
-        {!hasAttempts && (
-          <Card className="border-amber-200 bg-amber-50/60">
-            <CardBody className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-start gap-3">
-                <Sparkles className="mt-0.5 h-5 w-5 text-amber-600" />
-                <div>
-                  <h3 className="font-bold text-slate-900">Take your first diagnostic</h3>
-                  <p className="text-sm text-slate-600">
-                    A short math or English check tells your tutor exactly what to
-                    focus on — and lets you watch your growth later.
-                  </p>
-                </div>
-              </div>
-              <LinkButton href="/assessment" variant="secondary">
-                Start now
-              </LinkButton>
+              {locked ? (
+                <Button disabled variant="secondary" className="bg-slate-200 text-slate-700">
+                  Find a tutor <ArrowRight className="h-4 w-4" />
+                </Button>
+              ) : (
+                <LinkButton href="/find-tutor">
+                  Find a tutor <ArrowRight className="h-4 w-4" />
+                </LinkButton>
+              )}
             </CardBody>
           </Card>
         )}
@@ -241,11 +249,11 @@ function StudentDashboard() {
               <UpcomingSessionList
                 sessions={rest}
                 selfId={me.profile.id}
-                emptyAction={
+                emptyAction={!locked && (
                   <LinkButton href="/find-tutor" variant="secondary" size="sm">
                     Find a tutor
                   </LinkButton>
-                }
+                )}
               />
             </CardBody>
           </Card>
@@ -341,9 +349,9 @@ function TutorDashboard() {
 
   return (
     <>
-      <PageHeader
-        title={`Welcome back, ${me.profile.full_name.split(" ")[0]}`}
-        subtitle="Here is your teaching week at a glance."
+      <DashboardGreeting
+        name={me.profile.full_name.split(" ")[0]}
+        dashboard="Tutor dashboard"
       />
       <div className="space-y-5">
         {status === "pending_review" && (

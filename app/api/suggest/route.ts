@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
   }
   const student = user.student;
   const suggestions = await suggestTutors({
-    subjects: student?.subjects_needed ?? [],
+    subjects: ["English"],
     gradeLevel: student?.grade_level ?? 9,
     languages: student?.languages ?? ["English"],
     region: student?.region ?? null,

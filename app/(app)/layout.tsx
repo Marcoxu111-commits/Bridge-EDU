@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { useSession } from "@/lib/hooks/use-session";
 import { Avatar, Badge, Spinner } from "@/components/ui/core";
-import { cn } from "@/lib/utils";
 import type { Role } from "@/lib/types";
 
 interface NavItem {
@@ -91,19 +90,14 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         {items.map((item) => {
           const active =
             pathname === item.href ||
-            (item.href !== "/dashboard" && pathname.startsWith(item.href));
+            (item.href !== "/admin" && pathname.startsWith(`${item.href}/`));
           return (
             <Link
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
-              className={cn(
-                "flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-semibold transition-colors",
-                active
-                  ? "bg-indigo-50 text-indigo-700"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
-              )}
+              className="flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
             >
               <item.icon className="h-[18px] w-[18px]" />
               {item.label}
@@ -132,7 +126,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="app-shell flex min-h-screen">
+    <div className="app-shell flex min-h-screen bg-white">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-slate-200 bg-white lg:block">
         {sidebar}
       </aside>
@@ -150,7 +144,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur lg:hidden">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-200 bg-white px-4 lg:hidden">
           <button
             aria-label="Open dashboard navigation"
             onClick={() => setMobileOpen(true)}
@@ -165,7 +159,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             className="h-8 w-8"
           />
         </header>
-        <main className="page-width min-w-0 flex-1 py-6 sm:py-8">
+        <main
+          className="page-width min-w-0 flex-1 py-6 sm:py-8"
+          data-dashboard={pathname === "/dashboard" || pathname === "/admin" ? "" : undefined}
+        >
           {children}
         </main>
       </div>

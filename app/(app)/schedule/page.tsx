@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarDays, Clock, Trash2, UserCheck } from "lucide-react";
 import { apiGet, apiPatch, apiPut } from "@/lib/api-client";
+import { useEnglishRequirement } from "@/lib/hooks/use-english-requirement";
 import { useSession } from "@/lib/hooks/use-session";
 import { minutesToLabel, weekdayName } from "@/lib/time";
 import type { AvailabilityWindow, Session } from "@/lib/types";
@@ -42,6 +43,7 @@ function useAllSessions() {
 function StudentSchedule() {
   const { me } = useSession();
   const sessions = useAllSessions();
+  const { locked } = useEnglishRequirement();
   if (!me || sessions.isLoading) return <Spinner className="mt-16" />;
   const list = sessions.data?.sessions ?? [];
   const upcoming = list
@@ -56,11 +58,15 @@ function StudentSchedule() {
       <PageHeader
         title="My schedule"
         subtitle="Every session and class meeting on one calendar. All times shown in your local timezone."
-        action={
+        action={locked ? (
+          <Button disabled variant="secondary" className="bg-slate-200 text-slate-700">
+            <CalendarDays className="h-4 w-4" /> Book another session
+          </Button>
+        ) : (
           <LinkButton href="/find-tutor">
             <CalendarDays className="h-4 w-4" /> Book another session
           </LinkButton>
-        }
+        )}
       />
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

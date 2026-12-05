@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/server";
 import {
+  getAttempt,
   listAssessmentsForStudent,
   startAssessment,
   submitAssessment,
@@ -21,7 +22,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "studentId required" }, { status: 400 });
   }
   const attempts = await listAssessmentsForStudent(studentId);
-  const withItems = attempts.map((a) => ({
+  const withItems = attempts.filter((a) => a.subject === "english").map((a) => ({
     ...a,
     items: getDiagnosticItems(a.subject, a.grade_band).filter((i) =>
       a.item_ids.includes(i.id),
@@ -37,7 +38,7 @@ const submitSchema = z.object({
 });
 const startSchema = z.object({
   action: z.literal("start"),
-  subject: z.enum(["math", "english"]),
+  subject: z.literal("english"),
 });
 const bodySchema = z.union([submitSchema, startSchema]);
 
@@ -63,7 +64,19 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ attempt });
   }
 
-  const attempt = await submitAssessment(parsed.data.attemptId, parsed.data.answers);
+  const stored = await getAttempt(parsed.data.attemptId);
+  if (!stored || stored.student_id !== user.profile.id || stored.subject !== "english") {
+    return NextResponse.json({ error: "Assessment not found" }, { status: 404 });
+  }
+  const choices = new Map(getDiagnosticItems(stored.subject, stored.grade_band)
+    .map((item) => [item.id, item.choices.length]));
+  const { answers } = parsed.data;
+  if (answers.length !== stored.item_ids.length || answers.some(
+    (answer, index) => answer < 0 || answer >= (choices.get(stored.item_ids[index]) ?? 0),
+  )) {
+    return NextResponse.json({ error: "Answer each question before submitting." }, { status: 400 });
+  }
+  const attempt = stored.submitted_at ? stored : await submitAssessment(stored, answers);
   const skillScores = attempt.skill_scores ?? {};
   const missedSkills = Object.entries(skillScores)
     .filter(([, v]) => v.correct < v.total)
@@ -72,7 +85,7 @@ export async function POST(req: NextRequest) {
     .filter(([, v]) => v.correct === v.total)
     .map(([skill]) => skill);
   const summary = await generateAssessmentSummary({
-    subject: attempt.subject === "math" ? "math" : "English",
+    subject: "English",
     scorePct: attempt.score_pct ?? 0,
     missedSkills,
     improvedSkills,

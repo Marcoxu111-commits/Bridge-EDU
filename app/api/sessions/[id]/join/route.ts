@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getCurrentUser } from "@/lib/auth/server";
+import { listAssessmentsForStudent } from "@/lib/data/learning";
+import { ENGLISH_REQUIRED_MESSAGE, hasCompletedEnglish } from "@/lib/diagnostics/english-requirement";
 import {
   getSession,
   setDailyRoom,
@@ -27,6 +29,11 @@ export async function POST(
     user.profile.role === "admin" || klass?.supervisor_id === user.profile.id;
   if (!(isTutor || isStudent || isClassTutor || isSupervisor)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  if (user.profile.role === "student" &&
+    !hasCompletedEnglish(await listAssessmentsForStudent(user.profile.id))) {
+    return NextResponse.json({ error: ENGLISH_REQUIRED_MESSAGE }, { status: 403 });
   }
 
   const role: "tutor" | "student" | "supervisor" = isTutor || isClassTutor

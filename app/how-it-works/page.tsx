@@ -28,7 +28,7 @@ const STEPS = [
   {
     icon: Gauge,
     title: "Take a diagnostic",
-    text: "A short math or English assessment, matched to the student's grade band, identifies exactly which skills need work. The results are private to the student, their tutor and administrators — wrong answers are the point, not a grade.",
+    text: "A short English assessment, matched to the student's grade band, identifies exactly which skills need work. The results are private to the student, their tutor and administrators — wrong answers are the point, not a grade.",
   },
   {
     icon: UserCheck,

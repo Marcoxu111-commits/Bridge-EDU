@@ -42,7 +42,7 @@ export function SiteFooter() {
               <span className="text-lg font-extrabold tracking-tight">Bridge EDU</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500">
-              Free peer tutoring, reaching students globally. Trained volunteer
+              Free English tutoring for students in Ethiopia and other African countries. Trained volunteer
               tutors, structured sessions, and measurable progress — built by
               students, for students.
             </p>

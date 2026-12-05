@@ -12,9 +12,6 @@ export async function GET(req: NextRequest) {
   if (!studentId) {
     return NextResponse.json({ error: "studentId required" }, { status: 400 });
   }
-  const subjectParam = req.nextUrl.searchParams.get("subject");
-  const subject =
-    subjectParam === "math" || subjectParam === "english" ? subjectParam : undefined;
-  const progress = await getStudentProgress(studentId, subject);
+  const progress = await getStudentProgress(studentId, "english");
   return NextResponse.json({ progress });
 }

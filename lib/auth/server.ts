@@ -1,7 +1,6 @@
 import type { NextRequest } from "next/server";
 import type { Profile, StudentProfile, TutorProfile } from "@/lib/types";
 import { isDemoMode, supabaseAdmin } from "@/lib/supabase/server";
-import { demoStore } from "@/lib/demo/store";
 
 export const DEMO_COOKIE = "bridge_demo_uid";
 
@@ -9,24 +8,13 @@ export interface CurrentUser {
   profile: Profile;
   student: StudentProfile | null;
   tutor: TutorProfile | null;
+  englishOnboarding: boolean;
 }
 
 export async function getCurrentUser(
   req: NextRequest,
 ): Promise<CurrentUser | null> {
-  if (isDemoMode()) {
-    const uid = req.cookies.get(DEMO_COOKIE)?.value;
-    if (!uid) return null;
-    const store = demoStore();
-    const profile = store.profiles.find((p) => p.id === uid);
-    if (!profile) return null;
-    return {
-      profile,
-      student:
-        store.students.find((s) => s.user_id === uid) ?? null,
-      tutor: store.tutors.find((t) => t.user_id === uid) ?? null,
-    };
-  }
+  if (isDemoMode()) return null;
 
   const header = req.headers.get("authorization") ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : null;
@@ -53,6 +41,7 @@ export async function getCurrentUser(
 
   return {
     profile: profileRes.data as Profile,
+    englishOnboarding: data.user.app_metadata.english_onboarding === true,
     student: (studentRes.data as StudentProfile) ?? null,
     tutor: (tutorRes.data as TutorProfile) ?? null,
   };

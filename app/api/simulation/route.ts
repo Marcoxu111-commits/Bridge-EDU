@@ -29,8 +29,8 @@ export async function POST(req: NextRequest) {
     subject?: string;
     topic?: string | null;
   } | null;
-  if (!body?.subject) {
-    return NextResponse.json({ error: "subject required" }, { status: 400 });
+  if (body?.subject !== "English") {
+    return NextResponse.json({ error: "The teaching simulation is available in English." }, { status: 400 });
   }
   const assessment = await startSimulation(
     user.profile.id,

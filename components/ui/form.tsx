@@ -81,17 +81,19 @@ export function Checkbox({
 export function Field({
   label,
   hint,
+  htmlFor,
   children,
   required,
 }: {
   label: string;
   hint?: string;
+  htmlFor?: string;
   children: ReactNode;
   required?: boolean;
 }) {
   return (
     <div>
-      <Label>
+      <Label htmlFor={htmlFor}>
         {label}
         {required && <span className="ml-0.5 text-rose-500">*</span>}
       </Label>
@@ -118,6 +120,7 @@ export function Toggle({
         <button
           key={o.value}
           type="button"
+          aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
             "rounded-sm border px-3.5 py-2 text-sm font-semibold transition-colors",

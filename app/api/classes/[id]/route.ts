@@ -52,6 +52,9 @@ export async function POST(
   if (body?.action === "leave") {
     return NextResponse.json({ error: "Not implemented" }, { status: 501 });
   }
+  if (klass.subject.toLowerCase() !== "english") {
+    return NextResponse.json({ error: "Enrollment is open for English classes only." }, { status: 400 });
+  }
   await enrollStudent(id, studentId as string);
   return NextResponse.json({ ok: true });
 }

@@ -1,8 +1,8 @@
 # Bridge EDU
 
-Free peer tutoring for students in under-resourced communities — built by
+Free English peer tutoring for students in Ethiopia and other African countries — built by
 students, for the Bridge EDU pilot. Students register, take a universal
-math/English diagnostic, get matched with trained volunteer tutors, book
+English diagnostic, get matched with trained volunteer tutors, book
 recurring sessions, join a supervised virtual classroom, use class-matched
 resources, and both sides see measurable growth (delta growth from first to
 latest diagnostic).
@@ -14,7 +14,7 @@ latest diagnostic).
 | Landing page + mission | `/` |
 | Student registration (academics + consent) | `/register/student` |
 | Tutor registration (profile, availability, AI teaching simulation) | `/register/tutor` |
-| Universal diagnostics (math + English, per grade band, gap review) | `/assessment` |
+| English diagnostics (per grade band, skill review) | `/assessment` |
 | Tutor matching suggestions + booking with recurring sessions | `/find-tutor` |
 | Calendar, availability editor, session lifecycle | `/schedule` |
 | Supervised virtual classroom (Daily.co, chat, report button, attendance, AI lesson-plan assistant) | `/classroom/[id]` |
@@ -40,16 +40,16 @@ latest diagnostic).
   with an urgency multiplier per region (from the Bridge planning doc), and the
   student always picks.
 
-## Quickstart (demo mode — no keys needed)
+## Quickstart
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000 and click **Sign in** — the app runs with a seeded
-demo dataset and one-click demo accounts (student, tutor, admin) so you can
-click through every feature.
+Open http://localhost:3000 to preview the public site. Email and password
+sign-in and registration require the Supabase setup below. New student accounts
+are offered a grade-matched English diagnostic on their first dashboard visit.
 
 ## Go live with Supabase
 
@@ -69,7 +69,7 @@ click through every feature.
    - optional: `ANTHROPIC_API_KEY` to make the AI features live
    - optional: `DAILY_API_KEY` + `DAILY_DOMAIN` (create a free Daily.co
      account) to enable real video
-5. `npm run dev` — demo mode is now off; registration creates real auth users.
+5. `npm run dev` — registration creates Supabase Auth users.
 
 ## Deploy
 

@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
   const filter: Parameters<typeof listResources>[0] = {
     class_id: p.get("classId") ?? undefined,
     type: type && TYPES.includes(type as ResourceType) ? (type as ResourceType) : undefined,
-    subject: p.get("subject") ?? undefined,
+    subject: "English",
     curriculum_tag: p.get("curriculumTag") ?? undefined,
     search: p.get("q") ?? undefined,
     only_low_data: p.get("lowData") === "1",
@@ -67,12 +67,15 @@ export async function POST(req: NextRequest) {
       { status: 400 },
     );
   }
+  if (body.subject != null && body.subject !== "English") {
+    return NextResponse.json({ error: "Resources must be for English tutoring." }, { status: 400 });
+  }
   const resource = await createResource({
     id: `r-${Math.random().toString(36).slice(2, 10)}`,
     title: body.title,
     description: body.description ?? null,
     type: body.type,
-    subject: body.subject ?? null,
+    subject: "English",
     level: body.level ?? null,
     curriculum_tag: body.curriculum_tag ?? null,
     class_id: body.class_id ?? null,

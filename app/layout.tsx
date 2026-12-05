@@ -3,9 +3,9 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bridge EDU — free peer tutoring, reaching students globally",
+  title: "Bridge EDU — free English tutoring for students across Africa",
   description:
-    "Bridge EDU connects students with trained volunteer peer tutors at no cost: registration, diagnostics, scheduling, a supervised virtual classroom, and measurable progress.",
+    "Free online English tutoring for students in Ethiopia and other African countries, with trained volunteer tutors and supervised lessons.",
 };
 
 export default function RootLayout({

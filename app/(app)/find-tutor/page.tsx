@@ -12,6 +12,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { apiGet, apiPost } from "@/lib/api-client";
+import { useEnglishRequirement } from "@/lib/hooks/use-english-requirement";
+import { ENGLISH_REQUIRED_MESSAGE } from "@/lib/diagnostics/english-requirement";
 import { useSession } from "@/lib/hooks/use-session";
 import { minutesToLabel, zonedParts } from "@/lib/time";
 import type { Session, SuggestedTutor } from "@/lib/types";
@@ -36,6 +38,7 @@ interface Slot {
 
 export default function FindTutorPage() {
   const { me } = useSession();
+  const { locked } = useEnglishRequirement();
   const suggestions = useQuery({
     queryKey: ["suggestions"],
     queryFn: () => apiGet<{ suggestions: SuggestedTutor[] }>("/api/suggest"),
@@ -54,25 +57,31 @@ export default function FindTutorPage() {
     return <Spinner className="mt-16" />;
   }
   const list = suggestions.data?.suggestions ?? [];
-  if (list.length === 0) {
-    return (
-      <Alert tone="warning" title="No tutors available yet">
-        No trained tutors are accepting students right now. Check back soon —
-        or ask a coordinator about upcoming tutors.
-      </Alert>
-    );
-  }
   return (
     <>
       <PageHeader
         title="Find a tutor"
-        subtitle="We matched you with trained volunteer tutors based on your subjects, grade, language and availability. You always choose who you work with."
+        subtitle="We matched you with trained volunteer tutors based on your grade, language and availability. You always choose who you work with."
       />
-      <div className="grid gap-5 lg:grid-cols-3">
-        {list.map((s, i) => (
-          <TutorCard key={s.tutor.id} suggestion={s} rank={i} studentId={me.profile.id} />
-        ))}
-      </div>
+      {locked && (
+        <div className="mb-4">
+          <Alert tone="info">
+            {ENGLISH_REQUIRED_MESSAGE}{" "}
+            <LinkButton href="/dashboard" variant="secondary" size="sm">Go to dashboard</LinkButton>
+          </Alert>
+        </div>
+      )}
+      {list.length === 0 ? (
+        <Alert tone="warning" title="No tutors available yet">
+          No trained tutors are accepting students right now. Check back soon.
+        </Alert>
+      ) : (
+        <div className="grid gap-5 lg:grid-cols-3">
+          {list.map((s, i) => (
+            <TutorCard key={s.tutor.id} suggestion={s} rank={i} studentId={me.profile.id} locked={locked} />
+          ))}
+        </div>
+      )}
     </>
   );
 }
@@ -81,12 +90,13 @@ function TutorCard({
   suggestion,
   rank,
   studentId,
+  locked,
 }: {
   suggestion: SuggestedTutor;
   rank: number;
   studentId: string;
+  locked: boolean;
 }) {
-  const { me } = useSession();
   const [open, setOpen] = useState(false);
   const t = suggestion.tutor;
   return (
@@ -114,11 +124,9 @@ function TutorCard({
           {t.tutor.bio}
         </p>
         <div className="mt-3 flex flex-wrap gap-1.5">
-          {t.tutor.subjects.map((s) => (
-            <Badge key={s} tone="sky">
-              <BadgeCheck className="h-3 w-3" /> {s}
-            </Badge>
-          ))}
+          <Badge tone="sky">
+            <BadgeCheck className="h-3 w-3" /> English
+          </Badge>
           <Badge tone="violet">
             <Languages className="h-3 w-3" /> {t.tutor.languages.join(", ")}
           </Badge>
@@ -131,11 +139,15 @@ function TutorCard({
             </li>
           ))}
         </ul>
-        <Button className="mt-4 w-full" onClick={() => setOpen(true)}>
+        <Button
+          className={cn("mt-4 w-full", locked && "bg-slate-200 text-slate-700")}
+          disabled={locked}
+          onClick={() => setOpen(true)}
+        >
           <CalendarPlus className="h-4 w-4" /> Book a session
         </Button>
       </CardBody>
-      {open && me && (
+      {open && !locked && (
         <BookingPanel
           tutor={suggestion.tutor}
           studentId={studentId}
@@ -185,8 +197,8 @@ function BookingPanel({
     setError(null);
     try {
       const res = await apiPost<{ sessions: Session[] }>("/api/sessions", {
-        title: `${tutor.tutor.subjects[0]} tutoring with ${tutor.full_name.split(" ")[0]}`,
-        subject: tutor.tutor.subjects[0] ?? "General",
+        title: `English tutoring with ${tutor.full_name.split(" ")[0]}`,
+        subject: "English",
         tutor_id: tutor.id,
         student_id: studentId,
         starts_at: selected.starts_at,
@@ -222,9 +234,10 @@ function BookingPanel({
     );
   }
 
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const byDay = new Map<string, Slot[]>();
   for (const slot of slots.data?.slots ?? []) {
-    const parts = zonedParts(new Date(slot.starts_at));
+    const parts = zonedParts(new Date(slot.starts_at), timeZone);
     const key = parts.dateKey;
     byDay.set(key, [...(byDay.get(key) ?? []), slot]);
   }
@@ -259,7 +272,7 @@ function BookingPanel({
                         : "border-slate-200 bg-white text-slate-600 hover:border-indigo-300",
                     )}
                   >
-                    {minutesToLabel(zonedParts(new Date(slot.starts_at)).minute)}
+                    {minutesToLabel(zonedParts(new Date(slot.starts_at), timeZone).minute)}
                   </button>
                 ))}
               </div>
@@ -301,7 +314,7 @@ function BookingPanel({
           </Button>
         </div>
         <p className="text-center text-xs text-slate-400">
-          Eastern time · free
+          Your local time · free
         </p>
       </div>
     </CardBody>

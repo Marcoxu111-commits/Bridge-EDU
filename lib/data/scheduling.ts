@@ -27,8 +27,7 @@ export interface Slot {
 /** REGION_URGENCY_MULTIPLIERS mirrors the funding-deficit multiplier from the
  * Bridge planning doc. Administrators can extend this map per region. */
 const REGION_URGENCY_MULTIPLIERS: Record<string, number> = {
-  "York Region": 1.15,
-  "Toronto": 1.2,
+  "Ethiopia": 1.3,
   "Ethiopia cohort": 1.3,
 };
 const NEUTRAL_URGENCY = 1;
@@ -408,10 +407,9 @@ export async function suggestTutors(
     const subjectMatch = input.subjects.some((s) =>
       tutor.subjects.some((t) => norm(t) === norm(s)),
     );
-    if (subjectMatch) {
-      score += 40;
-      reasons.push(`Teaches ${tutor.subjects.join(" & ")}`);
-    }
+    if (!subjectMatch) continue;
+    score += 40;
+    reasons.push("Teaches English");
     if (tutor.teach_grade_levels.includes(input.gradeLevel)) {
       score += 20;
       reasons.push(`Comfortable with grade ${input.gradeLevel}`);

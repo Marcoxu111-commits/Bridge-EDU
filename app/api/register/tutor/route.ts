@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { registerTutor } from "@/lib/data/people";
-import { DEMO_COOKIE } from "@/lib/auth/server";
 import { isDemoMode } from "@/lib/supabase/server";
 
 const schema = z.object({
@@ -12,7 +11,7 @@ const schema = z.object({
   school: z.string().nullable().optional(),
   grade_level: z.number().int().min(9).max(12).nullable().optional(),
   bio: z.string().nullable().optional(),
-  subjects: z.array(z.string()).min(1),
+  subjects: z.array(z.literal("English")).length(1),
   teach_grade_levels: z.array(z.number().int()).min(1),
   languages: z.array(z.string()).min(1),
   daily_cap_minutes: z.number().int().min(15).max(600),
@@ -20,6 +19,9 @@ const schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  if (isDemoMode()) {
+    return NextResponse.json({ error: "Registration is unavailable until Bridge EDU is connected to its account service." }, { status: 503 });
+  }
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json(
@@ -36,16 +38,7 @@ export async function POST(req: NextRequest) {
       bio: parsed.data.bio ?? null,
     };
     const result = await registerTutor(input);
-    const res = NextResponse.json(result);
-    if (isDemoMode()) {
-      res.cookies.set(DEMO_COOKIE, result.id, {
-        httpOnly: true,
-        sameSite: "lax",
-        path: "/",
-        maxAge: 60 * 60 * 24 * 7,
-      });
-    }
-    return res;
+    return NextResponse.json(result);
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "Registration failed" },

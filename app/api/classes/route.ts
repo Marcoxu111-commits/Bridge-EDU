@@ -4,7 +4,7 @@ import { createClass, listClasses } from "@/lib/data/library";
 
 export async function GET() {
   const classes = await listClasses();
-  return NextResponse.json({ classes });
+  return NextResponse.json({ classes: classes.filter((klass) => klass.subject.toLowerCase() === "english") });
 }
 
 export async function POST(req: NextRequest) {
@@ -21,9 +21,9 @@ export async function POST(req: NextRequest) {
     tutor_id?: string | null;
     supervisor_id?: string | null;
   } | null;
-  if (!body?.name || !body.subject || !body.level) {
+  if (!body?.name || body.subject !== "English" || !body.level) {
     return NextResponse.json(
-      { error: "name, subject and level are required" },
+      { error: "Name, level, and the English subject are required." },
       { status: 400 },
     );
   }

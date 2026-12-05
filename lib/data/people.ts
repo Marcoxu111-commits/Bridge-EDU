@@ -58,48 +58,11 @@ async function insertLive(
 export async function registerStudent(
   input: RegisterStudentInput,
 ): Promise<{ id: string }> {
-  if (isDemoMode()) {
-    const id = nextId("u-demo-student");
-    const store = demoStore();
-    store.profiles.push({
-      id,
-      role: "student",
-      full_name: input.full_name,
-      email: input.email,
-      phone: input.phone,
-      avatar_seed: input.full_name
-        .split(" ")
-        .map((p) => p[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase(),
-      created_at: new Date().toISOString(),
-    });
-    store.students.push({
-      user_id: id,
-      grade_level: input.grade_level,
-      school: input.school,
-      school_board: input.school_board,
-      region: input.region,
-      subjects_needed: input.subjects_needed,
-      languages: input.languages,
-      weekly_minutes_target: input.weekly_minutes_target,
-      connection_quality: input.connection_quality,
-      learning_needs: input.learning_needs,
-      guardian_name: input.guardian_name,
-      guardian_email: input.guardian_email,
-      guardian_phone: input.guardian_phone,
-      consent_status: input.consent_status,
-      consent_signed_at:
-        input.consent_status === "granted" ? new Date().toISOString() : null,
-    });
-    return { id };
-  }
-
   const { data, error } = await supabaseAdmin().auth.admin.createUser({
     email: input.email,
     password: input.password,
     email_confirm: true,
+    app_metadata: { english_onboarding: true },
     user_metadata: { full_name: input.full_name },
   });
   if (error || !data.user) throw new Error(error?.message ?? "Signup failed");
@@ -136,7 +99,12 @@ export async function registerStudent(
     consent_signed_at:
       input.consent_status === "granted" ? new Date().toISOString() : null,
   };
-  await insertLive(profile, student, null);
+  try {
+    await insertLive(profile, student, null);
+  } catch (error) {
+    await supabaseAdmin().auth.admin.deleteUser(data.user.id);
+    throw error;
+  }
   return { id: data.user.id };
 }
 

@@ -33,7 +33,6 @@ import { minutesToLabel } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
 const STEPS = ["About you", "Teaching profile", "Availability", "Teaching simulation", "Done"];
-const SUBJECTS = ["Math", "English", "Science", "French", "Other"];
 const LANGUAGES = ["English", "French", "Spanish", "Amharic", "Somali", "Korean", "Mandarin", "Arabic", "Other"];
 const GRADE_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const HOURS = Array.from({ length: 24 }, (_, i) => i * 60);
@@ -60,7 +59,6 @@ export default function TutorRegisterPage() {
     school: "",
     grade_level: 11,
     bio: "",
-    subjects: [] as string[],
     teach_grade_levels: [7, 8, 9] as number[],
     languages: ["English"] as string[],
     daily_cap_minutes: 120,
@@ -96,7 +94,7 @@ export default function TutorRegisterPage() {
     form.full_name.trim().length >= 2 &&
       form.email.includes("@") &&
       form.password.length >= 8,
-    form.subjects.length > 0 && form.teach_grade_levels.length > 0 && form.bio.trim().length >= 20,
+    form.teach_grade_levels.length > 0 && form.bio.trim().length >= 20,
     windows.length > 0 && form.agree_safeguarding && form.agree_standards,
     passed,
     true,
@@ -114,7 +112,7 @@ export default function TutorRegisterPage() {
         school: form.school.trim() || null,
         grade_level: form.grade_level,
         bio: form.bio.trim(),
-        subjects: form.subjects,
+        subjects: ["English"],
         teach_grade_levels: form.teach_grade_levels,
         languages: form.languages,
         daily_cap_minutes: form.daily_cap_minutes,
@@ -221,21 +219,6 @@ export default function TutorRegisterPage() {
                   ))}
                 </Select>
               </Field>
-              <Field label="Subjects you can tutor" required>
-                <div className="flex flex-wrap gap-2">
-                  {SUBJECTS.map((s) => (
-                    <ChipToggle
-                      key={s}
-                      active={form.subjects.includes(s)}
-                      onClick={() =>
-                        setForm({ ...form, subjects: toggleInStr(form.subjects, s) })
-                      }
-                    >
-                      {s}
-                    </ChipToggle>
-                  ))}
-                </div>
-              </Field>
               <Field label="Grade levels you want to teach" required>
                 <div className="flex flex-wrap gap-2">
                   {GRADE_LEVELS.map((g) => (
@@ -278,7 +261,7 @@ export default function TutorRegisterPage() {
                   rows={3}
                   value={form.bio}
                   onChange={(e) => setForm({ ...form, bio: e.target.value })}
-                  placeholder="e.g. Peer tutor for two years. I love making math feel less scary — graphs and slopes are my specialty."
+                  placeholder="e.g. Peer tutor for two years. I help students build confidence in reading and speaking English."
                 />
               </Field>
             </>

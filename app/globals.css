@@ -3,8 +3,7 @@
 
 @theme {
   --font-sans: Arial, Helvetica, sans-serif;
-  /* Editorial serif for headings and bold emphasis, per the Bridge EDU brand */
-  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: var(--font-sans);
 
   /* Brand royal blue (#4169E1) — every blue hue maps here */
   --color-sky-50: #eef2fd;
@@ -216,7 +215,6 @@ html {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-serif);
   font-weight: 400;
   letter-spacing: normal;
 }
@@ -247,12 +245,26 @@ h1, h2, h3, h4 {
   margin-top: 0.5rem;
 }
 
+.app-shell :is(h1, h2, h3, h4) {
+  font-weight: 600;
+}
+
+.app-shell [data-dashboard] [data-ui="card"] {
+  background-color: #fff;
+}
+
 .app-shell :is(aside, header) {
   border-color: #dedbd3;
 }
 
+/* Show the same feedback for pressed actions and persistent selections. */
+button:enabled:active,
+button:enabled[aria-pressed="true"],
+button:enabled[aria-expanded="true"],
+a[data-ui="button"]:active,
+.app-shell nav a:active,
 .app-shell nav a[aria-current="page"] {
-  background: #eef2fd;
+  background-color: #e5e7eb;
   color: #2448ab;
 }
 
@@ -277,13 +289,26 @@ h1, h2, h3, h4 {
 
 .peer-dashboard-stats .font-extrabold {
   color: #0b1c46;
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 600;
 }
 
 @media (min-width: 640px) {
   .peer-dashboard-stats [data-ui="card"] + [data-ui="card"] {
     border-top: 0;
     border-left: 1px solid #dedbd3;
+  }
+}
+
+.dashboard-greeting {
+  animation: dashboard-greeting-fade 350ms ease-out 3s forwards;
+}
+
+@keyframes dashboard-greeting-fade {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-greeting {
+    animation-duration: 1ms;
   }
 }

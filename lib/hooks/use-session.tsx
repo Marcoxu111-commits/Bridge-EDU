@@ -4,6 +4,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiGet, apiPost } from "@/lib/api-client";
+import { supabaseBrowser } from "@/lib/supabase/client";
 import type { Profile, StudentProfile, TutorProfile } from "@/lib/types";
 
 export interface Me {
@@ -12,7 +13,7 @@ export interface Me {
   tutor: TutorProfile | null;
   demoMode: boolean;
   videoConfigured: boolean;
-  demoAccounts?: { id: string; full_name: string; role: string }[];
+  englishOnboarding: boolean;
 }
 
 interface SessionValue {
@@ -22,8 +23,7 @@ interface SessionValue {
   demoMode: boolean;
   videoConfigured: boolean;
   /** Demo accounts offered on the login page in demo mode. */
-  demoAccounts: { id: string; full_name: string; role: string }[];
-  refresh: () => void;
+  refresh: () => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -32,8 +32,7 @@ const SessionContext = createContext<SessionValue>({
   isLoading: true,
   demoMode: false,
   videoConfigured: false,
-  demoAccounts: [],
-  refresh: () => {},
+  refresh: async () => {},
   signOut: async () => {},
 });
 
@@ -44,7 +43,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     queryKey: ["me"],
     queryFn: () =>
       apiGet<
-        Partial<Me> & { profile: Profile | null; demoAccounts?: SessionValue["demoAccounts"] }
+        Omit<Partial<Me>, "profile"> & { profile: Profile | null }
       >("/api/auth/me"),
     retry: false,
     staleTime: 60_000,
@@ -57,9 +56,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     isLoading: query.isLoading,
     demoMode: raw?.demoMode ?? false,
     videoConfigured: raw?.videoConfigured ?? false,
-    demoAccounts: raw?.demoAccounts ?? [],
     refresh: () => queryClient.invalidateQueries({ queryKey: ["me"] }),
     signOut: async () => {
+      await supabaseBrowser()?.auth.signOut();
       await apiPost("/api/auth/signout");
       queryClient.clear();
       router.push("/");

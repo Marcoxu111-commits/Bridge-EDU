@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { CalendarDays, Clock, MonitorPlay, Video } from "lucide-react";
 import { formatDateTime } from "@/lib/time";
 import type { Session } from "@/lib/types";
+import { useEnglishRequirement } from "@/lib/hooks/use-english-requirement";
 import { useDirectory } from "@/lib/hooks/use-directory";
-import { Avatar, Badge, Button, Card, CardBody, EmptyState } from "@/components/ui/core";
+import { Avatar, Badge, Button, Card, CardBody, EmptyState, LinkButton } from "@/components/ui/core";
 import { cn, subjectTone } from "@/lib/utils";
 
 export function SessionStatusBadge({ status }: { status: Session["status"] }) {
@@ -48,7 +48,7 @@ export function NextSessionCard({
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
             <span className="inline-flex items-center gap-1">
               <CalendarDays className="h-4 w-4" />
-              {formatDateTime(session.starts_at)}
+              {formatDateTime(session.starts_at, Intl.DateTimeFormat().resolvedOptions().timeZone)}
             </span>
             <span className="inline-flex items-center gap-1">
               <Clock className="h-4 w-4" />
@@ -71,11 +71,9 @@ export function NextSessionCard({
             )}
           </p>
         </div>
-        <Link href={`/classroom/${session.id}`}>
-          <Button size="lg">
-            <Video className="h-5 w-5" /> Join classroom
-          </Button>
-        </Link>
+        <ClassroomButton sessionId={session.id} size="lg">
+          <Video className="h-5 w-5" /> Join classroom
+        </ClassroomButton>
       </CardBody>
     </Card>
   );
@@ -121,23 +119,49 @@ export function UpcomingSessionList({
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-slate-900">{s.title}</p>
               <p className="mt-0.5 text-xs text-slate-500">
-                {formatDateTime(s.starts_at)}
+                {formatDateTime(s.starts_at, Intl.DateTimeFormat().resolvedOptions().timeZone)}
                 {other ? ` · ${isTutor ? "Student" : "Tutor"}: ${other}` : ""}
               </p>
             </div>
             <div className="flex items-center gap-2">
               <SessionStatusBadge status={s.status} />
               {s.status === "scheduled" && (
-                <Link href={`/classroom/${s.id}`}>
-                  <Button size="sm" variant="secondary">
-                    Open
-                  </Button>
-                </Link>
+                <ClassroomButton sessionId={s.id} size="sm" variant="secondary">
+                  Open
+                </ClassroomButton>
               )}
             </div>
           </li>
         );
       })}
     </ul>
+  );
+}
+
+function ClassroomButton({
+  sessionId,
+  size,
+  variant,
+  children,
+}: {
+  sessionId: string;
+  size: "sm" | "lg";
+  variant?: "secondary";
+  children: React.ReactNode;
+}) {
+  const { locked } = useEnglishRequirement();
+
+  if (locked) {
+    return (
+      <Button disabled size={size} variant="secondary" className="bg-slate-200 text-slate-700">
+        {children}
+      </Button>
+    );
+  }
+
+  return (
+    <LinkButton href={`/classroom/${sessionId}`} size={size} variant={variant}>
+      {children}
+    </LinkButton>
   );
 }

@@ -224,7 +224,6 @@ function AddResourceModal({
     title: "",
     description: "",
     type: "lesson_material" as ResourceType,
-    subject: "",
     level: "",
     curriculum_tag: "",
     class_id: "",
@@ -237,7 +236,7 @@ function AddResourceModal({
       apiPost("/api/resources", {
         ...form,
         description: form.description || null,
-        subject: form.subject || null,
+        subject: "English",
         level: form.level || null,
         curriculum_tag: form.curriculum_tag || null,
         class_id: form.class_id || null,
@@ -290,15 +289,7 @@ function AddResourceModal({
             </Select>
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-3">
-          <div>
-            <Label>Subject</Label>
-            <Input
-              value={form.subject}
-              onChange={(e) => setForm({ ...form, subject: e.target.value })}
-              placeholder="English"
-            />
-          </div>
+        <div className="grid grid-cols-2 gap-3">
           <div>
             <Label>Level</Label>
             <Input

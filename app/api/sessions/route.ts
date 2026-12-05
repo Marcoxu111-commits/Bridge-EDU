@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getCurrentUser } from "@/lib/auth/server";
+import { listAssessmentsForStudent } from "@/lib/data/learning";
+import { ENGLISH_REQUIRED_MESSAGE, hasCompletedEnglish } from "@/lib/diagnostics/english-requirement";
 import { createSession, listSessions } from "@/lib/data/scheduling";
 import { listEnrollmentsForStudent } from "@/lib/data/library";
 
@@ -54,9 +56,9 @@ export async function POST(req: NextRequest) {
     duration_minutes?: number;
     repeat_weeks?: number;
   } | null;
-  if (!body?.title || !body.subject || !body.tutor_id || !body.starts_at) {
+  if (!body?.title || body.subject !== "English" || !body.tutor_id || !body.starts_at) {
     return NextResponse.json(
-      { error: "title, subject, tutor_id and starts_at are required" },
+      { error: "Title, tutor, start time, and the English subject are required." },
       { status: 400 },
     );
   }
@@ -66,6 +68,11 @@ export async function POST(req: NextRequest) {
     studentId = user.profile.id;
   } else if (user.profile.role !== "admin") {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  if (user.profile.role === "student" &&
+    !hasCompletedEnglish(await listAssessmentsForStudent(user.profile.id))) {
+    return NextResponse.json({ error: ENGLISH_REQUIRED_MESSAGE }, { status: 403 });
   }
 
   const sessions = await createSession({

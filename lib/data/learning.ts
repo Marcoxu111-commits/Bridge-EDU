@@ -41,7 +41,9 @@ export async function startAssessment(
   gradeLevel: number,
 ): Promise<AssessmentAttempt> {
   const existing = await listAssessmentsForStudent(studentId);
-  const kind = existing.length === 0 ? "initial" : "followup";
+  const kind = existing.some((attempt) => attempt.subject === subject && attempt.submitted_at)
+    ? "followup"
+    : "initial";
   const band = bandForGrade(gradeLevel);
   const items = getDiagnosticItems(subject, band.key);
   const attempt: AssessmentAttempt = {
@@ -70,10 +72,10 @@ export async function startAssessment(
 }
 
 export async function submitAssessment(
-  attemptId: string,
+  attempt: AssessmentAttempt,
   answers: number[],
 ): Promise<AssessmentAttempt> {
-  const items = await getAttemptItems(attemptId);
+  const items = getAttemptItems(attempt);
   const correct = items.map(
     (item, i) => answers[i] === item.answer,
   );
@@ -95,20 +97,21 @@ export async function submitAssessment(
     submitted_at: new Date().toISOString(),
   };
   if (isDemoMode()) {
-    const store = demoStore();
-    const attempt = store.assessments.find((a) => a.id === attemptId);
-    if (!attempt) throw new Error("Attempt not found");
     Object.assign(attempt, patch);
     return attempt;
   }
   const { data, error } = await supabaseAdmin()
     .from("assessment_attempts")
     .update(patch)
-    .eq("id", attemptId)
+    .eq("id", attempt.id)
+    .eq("student_id", attempt.student_id)
+    .is("submitted_at", null)
     .select()
-    .single();
+    .maybeSingle();
   if (error) throw new Error(error.message);
-  return data as AssessmentAttempt;
+  const saved = (data as AssessmentAttempt | null) ?? await getAttempt(attempt.id);
+  if (!saved?.submitted_at) throw new Error("Assessment could not be saved");
+  return saved;
 }
 
 export async function getAttempt(
@@ -125,9 +128,7 @@ export async function getAttempt(
   return (data as AssessmentAttempt) ?? null;
 }
 
-async function getAttemptItems(attemptId: string) {
-  const attempt = await getAttempt(attemptId);
-  if (!attempt) throw new Error("Attempt not found");
+function getAttemptItems(attempt: AssessmentAttempt) {
   const allItems = getDiagnosticItems(
     attempt.subject,
     attempt.grade_band,
