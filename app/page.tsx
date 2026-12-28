@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
@@ -58,23 +57,6 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <figure>
-            <Image
-              src="/classroom-ethiopia.jpg"
-              alt="Students learning in a classroom in Ethiopia"
-              width={1920}
-              height={1260}
-              sizes="(min-width: 1700px) 840px, (min-width: 1024px) 55vw, 100vw"
-              preload
-              className="aspect-[17/10] w-full object-cover"
-            />
-            <figcaption className="mt-2 text-xs leading-relaxed text-[#535a65]">
-              A classroom in Ethiopia. Photo by Christiaan Triebert via Wikimedia Commons,{" "}
-              <a href="https://creativecommons.org/licenses/by/2.0/" className={textLink}>
-                CC BY 2.0
-              </a>.
-            </figcaption>
-          </figure>
         </section>
 
         <section className="border-y border-[#dedbd3] bg-white" aria-labelledby="first-session">
@@ -101,13 +83,6 @@ export default function LandingPage() {
         </section>
 
         <section className="relative isolate overflow-hidden" aria-labelledby="families">
-          <Image
-            src="/students-reading-ethiopia.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="-z-10 object-cover object-[center_42%] opacity-[0.12]"
-          />
           <div className="page-width grid gap-7 py-9 md:grid-cols-[1.2fr_1fr] md:gap-x-12 lg:py-11">
             <div>
               <h2 id="families" className={sectionHeading}>What families should know</h2>
@@ -133,16 +108,6 @@ export default function LandingPage() {
                 What the pilot measures
               </Link>
             </div>
-            <p className="text-xs leading-relaxed text-[#454d59] md:col-span-2">
-              Background photo:{" "}
-              <a
-                href="https://commons.wikimedia.org/wiki/File:Students_learning_to_read,_Ethiopia_(25856182358).jpg"
-                className={textLink}
-              >
-                Students learning to read, Ethiopia
-              </a>
-              {" "}by USAID/David Kahrmann, via Wikimedia Commons.
-            </p>
           </div>
         </section>
       </main>
