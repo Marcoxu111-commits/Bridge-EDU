@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
 
@@ -57,6 +58,26 @@ export default function LandingPage() {
             </div>
           </div>
 
+          <figure>
+            <Image
+              src="/learning-together.jpg"
+              alt="Students learning together at a laptop"
+              width={1024}
+              height={768}
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="aspect-[4/3] w-full rounded-sm object-cover"
+            />
+            <figcaption className="mt-2 text-xs leading-relaxed text-[#535a65]">
+              Students learning together. Photo by Rex Pe via Flickr,{" "}
+              <a
+                href="https://www.flickr.com/photos/41087714@N00/253197253"
+                className={textLink}
+              >
+                CC BY 2.0
+              </a>
+              .
+            </figcaption>
+          </figure>
         </section>
 
         <section className="border-y border-[#dedbd3] bg-white" aria-labelledby="first-session">
@@ -83,7 +104,24 @@ export default function LandingPage() {
         </section>
 
         <section className="relative isolate overflow-hidden" aria-labelledby="families">
+          <Image
+            src="/english-class.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="-z-10 object-cover opacity-[0.10]"
+          />
           <div className="page-width grid gap-7 py-9 md:grid-cols-[1.2fr_1fr] md:gap-x-12 lg:py-11">
+          <p className="text-xs leading-relaxed text-[#535a65] md:col-span-2">
+            Background photo:{" "}
+            <a
+              href="https://www.flickr.com/photos/41087714@N00/250121794"
+              className={textLink}
+            >
+              middle school class
+            </a>{" "}
+            by Rex Pe via Flickr, CC BY 2.0.
+          </p>
             <div>
               <h2 id="families" className={sectionHeading}>What families should know</h2>
               <p className="mt-4 max-w-[53ch] leading-relaxed">
