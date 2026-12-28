@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
+import { HeroCarousel } from "@/components/landing/hero-carousel";
 
 export const metadata = {
   title: "Bridge EDU — free English tutoring for students across Africa",
@@ -58,26 +59,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <figure>
-            <Image
-              src="/learning-together.jpg"
-              alt="Students learning together at a laptop"
-              width={1024}
-              height={768}
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="aspect-[4/3] w-full rounded-sm object-cover"
-            />
-            <figcaption className="mt-2 text-xs leading-relaxed text-[#535a65]">
-              Students learning together. Photo by Rex Pe via Flickr,{" "}
-              <a
-                href="https://www.flickr.com/photos/41087714@N00/253197253"
-                className={textLink}
-              >
-                CC BY 2.0
-              </a>
-              .
-            </figcaption>
-          </figure>
+          <HeroCarousel />
         </section>
 
         <section className="border-y border-[#dedbd3] bg-white" aria-labelledby="first-session">
